@@ -12,20 +12,75 @@ main{padding:24px 0 40px}.kpis{display:grid;grid-template-columns:repeat(auto-fi
 table{width:100%;border-collapse:collapse}th,td{padding:10px;text-align:right;border-bottom:1px solid #f0e5d8}th:first-child,td:first-child{text-align:left}th{color:#7a1f2b;background:#fdf3ee}
 .note{background:#fff8e8;border:1px solid #ecd9a8;border-radius:12px;padding:14px 18px;color:#6b5518;line-height:1.7}
 footer{color:#9a8878;font-size:13px;text-align:center;padding:20px}
+
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.controls button,.controls select{font:inherit;padding:10px 18px;border-radius:999px;border:1px solid #d9c6ae;background:#fff;color:#7a1f2b;cursor:pointer}
+.controls button.active{background:#7a1f2b;color:#fff;border-color:#7a1f2b}
+.controls label{color:#8a7a6a;font-size:14px}
+tr.hl td{background:#fdf3ee;font-weight:700}
 @media(max-width:640px){h1{font-size:24px}th,td{padding:8px 5px;font-size:14px}}
 </style></head><body>
 <header><div class="wrap"><h1>慈愛動物醫院｜社群流量一覽</h1><p>Facebook・LINE・官網 GA・Threads　每月趨勢總覽（更新至 2026/12/16）</p></div></header>
 <main class="wrap">
+<section class="controls" aria-label="檢視切換">
+<button id="btnYear" class="active" onclick="setMode('year')">全年累計</button>
+<button id="btnMonth" onclick="setMode('month')">單月份</button>
+<label for="monthSel">月份</label>
+<select id="monthSel" onchange="setMode('month')"></select>
+<span id="modeNote" style="color:#8a7a6a;font-size:14px">目前顯示：全年累計</span>
+</section>
 <section class="kpis">
-<div class="card kpi"><span>Facebook 粉專瀏覽（1–11月）</span><b>195,369</b><span>12月成效月底補抓</span></div>
-<div class="card kpi"><span>LINE 群發整體開封率</span><b>29.1%</b><span>點擊率 2.46%</span></div>
-<div class="card kpi"><span>官網 GA 瀏覽（12/1–12/16）</span><b>2,720</b><span>活躍使用者 1,873</span></div>
-<div class="card kpi"><span>Threads 12月貼文</span><b>9 篇</b><span>Views 待補抓</span></div>
+<div class="card kpi"><span id="kFbLabel">Facebook 粉專瀏覽（1–11月）</span><b id="kFb">195,369</b><span id="kFbNote">12月成效月底補抓</span></div>
+<div class="card kpi"><span id="kLineLabel">LINE 群發整體開封率</span><b id="kLine">29.1%</b><span id="kLineNote">點擊率 2.46%</span></div>
+<div class="card kpi"><span id="kGaLabel">官網 GA 瀏覽（全年累計）</span><b id="kGa">113,308</b><span id="kGaNote">12/1–12/16 瀏覽 2,720</span></div>
+<div class="card kpi"><span id="kThLabel">Threads 12月貼文</span><b id="kTh">9 篇</b><span id="kThNote">Views 待補抓</span></div>
 </section>
 <section class="panel"><h2><i style="background:#184677"></i>Facebook 粉專瀏覽趨勢</h2><p class="sub">年初最高、年中趨緩，10月回升；11月統計至11/23。</p><svg viewBox="0 0 720 260" role="img"><line x1="55" x2="700" y1="20.0" y2="20.0" stroke="#eee2d5"/><text x="47" y="24.0" text-anchor="end" font-size="11" fill="#a08b76">28,734</text><line x1="55" x2="700" y1="71.2" y2="71.2" stroke="#eee2d5"/><text x="47" y="75.2" text-anchor="end" font-size="11" fill="#a08b76">21,550</text><line x1="55" x2="700" y1="122.5" y2="122.5" stroke="#eee2d5"/><text x="47" y="126.5" text-anchor="end" font-size="11" fill="#a08b76">14,367</text><line x1="55" x2="700" y1="173.8" y2="173.8" stroke="#eee2d5"/><text x="47" y="177.8" text-anchor="end" font-size="11" fill="#a08b76">7,183</text><line x1="55" x2="700" y1="225.0" y2="225.0" stroke="#eee2d5"/><text x="47" y="229.0" text-anchor="end" font-size="11" fill="#a08b76">0</text><path d="M55.0,51.8 L113.6,46.7 L172.3,69.5 L230.9,89.0 L289.5,100.6 L348.2,129.4 L406.8,104.7 L465.5,129.1 L524.1,127.8 L582.7,89.3 L641.4,143.3" fill="none" stroke="#184677" stroke-width="3" stroke-linejoin="round"/><circle cx="55.0" cy="51.8" r="4" fill="#184677"><title>1月 24,281</title></circle><circle cx="113.6" cy="46.7" r="4" fill="#184677"><title>2月 24,986</title></circle><circle cx="172.3" cy="69.5" r="4" fill="#184677"><title>3月 21,791</title></circle><circle cx="230.9" cy="89.0" r="4" fill="#184677"><title>4月 19,065</title></circle><circle cx="289.5" cy="100.6" r="4" fill="#184677"><title>5月 17,441</title></circle><circle cx="348.2" cy="129.4" r="4" fill="#184677"><title>6月 13,402</title></circle><circle cx="406.8" cy="104.7" r="4" fill="#184677"><title>7月 16,863</title></circle><circle cx="465.5" cy="129.1" r="4" fill="#184677"><title>8月 13,439</title></circle><circle cx="524.1" cy="127.8" r="4" fill="#184677"><title>9月 13,629</title></circle><circle cx="582.7" cy="89.3" r="4" fill="#184677"><title>10月 19,019</title></circle><circle cx="641.4" cy="143.3" r="4" fill="#184677"><title>11月 11,453</title></circle><text x="55.0" y="250" text-anchor="middle" font-size="12" fill="#8a7a6a">1月</text><text x="113.6" y="250" text-anchor="middle" font-size="12" fill="#8a7a6a">2月</text><text x="172.3" y="250" text-anchor="middle" font-size="12" fill="#8a7a6a">3月</text><text x="230.9" y="250" text-anchor="middle" font-size="12" fill="#8a7a6a">4月</text><text x="289.5" y="250" text-anchor="middle" font-size="12" fill="#8a7a6a">5月</text><text x="348.2" y="250" text-anchor="middle" font-size="12" fill="#8a7a6a">6月</text><text x="406.8" y="250" text-anchor="middle" font-size="12" fill="#8a7a6a">7月</text><text x="465.5" y="250" text-anchor="middle" font-size="12" fill="#8a7a6a">8月</text><text x="524.1" y="250" text-anchor="middle" font-size="12" fill="#8a7a6a">9月</text><text x="582.7" y="250" text-anchor="middle" font-size="12" fill="#8a7a6a">10月</text><text x="641.4" y="250" text-anchor="middle" font-size="12" fill="#8a7a6a">11月</text><text x="700.0" y="250" text-anchor="middle" font-size="12" fill="#8a7a6a">12月</text></svg></section>
 <section class="panel"><h2><i style="background:#207747"></i>官網 GA 總瀏覽趨勢</h2><p class="sub">8月後官網轉換期數據中斷，11月起恢復、12月統計至12/16。</p><svg viewBox="0 0 720 260" role="img"><line x1="55" x2="700" y1="20.0" y2="20.0" stroke="#eee2d5"/><text x="47" y="24.0" text-anchor="end" font-size="11" fill="#a08b76">16,948</text><line x1="55" x2="700" y1="71.2" y2="71.2" stroke="#eee2d5"/><text x="47" y="75.2" text-anchor="end" font-size="11" fill="#a08b76">12,711</text><line x1="55" x2="700" y1="122.5" y2="122.5" stroke="#eee2d5"/><text x="47" y="126.5" text-anchor="end" font-size="11" fill="#a08b76">8,474</text><line x1="55" x2="700" y1="173.8" y2="173.8" stroke="#eee2d5"/><text x="47" y="177.8" text-anchor="end" font-size="11" fill="#a08b76">4,237</text><line x1="55" x2="700" y1="225.0" y2="225.0" stroke="#eee2d5"/><text x="47" y="229.0" text-anchor="end" font-size="11" fill="#a08b76">0</text><path d="M55.0,57.6 L113.6,73.8 L172.3,46.7 L230.9,69.3 L289.5,73.1 L348.2,66.9 L406.8,68.8 L465.5,104.5 L524.1,224.9 L582.7,225.0 L641.4,126.6 L700.0,192.1" fill="none" stroke="#207747" stroke-width="3" stroke-linejoin="round"/><circle cx="55.0" cy="57.6" r="4" fill="#207747"><title>1月 13,837</title></circle><circle cx="113.6" cy="73.8" r="4" fill="#207747"><title>2月 12,500</title></circle><circle cx="172.3" cy="46.7" r="4" fill="#207747"><title>3月 14,737</title></circle><circle cx="230.9" cy="69.3" r="4" fill="#207747"><title>4月 12,869</title></circle><circle cx="289.5" cy="73.1" r="4" fill="#207747"><title>5月 12,561</title></circle><circle cx="348.2" cy="66.9" r="4" fill="#207747"><title>6月 13,071</title></circle><circle cx="406.8" cy="68.8" r="4" fill="#207747"><title>7月 12,914</title></circle><circle cx="465.5" cy="104.5" r="4" fill="#207747"><title>8月 9,961</title></circle><circle cx="524.1" cy="224.9" r="4" fill="#207747"><title>9月 6</title></circle><circle cx="582.7" cy="225.0" r="4" fill="#207747"><title>10月 1</title></circle><circle cx="641.4" cy="126.6" r="4" fill="#207747"><title>11月 8,131</title></circle><circle cx="700.0" cy="192.1" r="4" fill="#207747"><title>12月 2,720</title></circle><text x="55.0" y="250" text-anchor="middle" font-size="12" fill="#8a7a6a">1月</text><text x="113.6" y="250" text-anchor="middle" font-size="12" fill="#8a7a6a">2月</text><text x="172.3" y="250" text-anchor="middle" font-size="12" fill="#8a7a6a">3月</text><text x="230.9" y="250" text-anchor="middle" font-size="12" fill="#8a7a6a">4月</text><text x="289.5" y="250" text-anchor="middle" font-size="12" fill="#8a7a6a">5月</text><text x="348.2" y="250" text-anchor="middle" font-size="12" fill="#8a7a6a">6月</text><text x="406.8" y="250" text-anchor="middle" font-size="12" fill="#8a7a6a">7月</text><text x="465.5" y="250" text-anchor="middle" font-size="12" fill="#8a7a6a">8月</text><text x="524.1" y="250" text-anchor="middle" font-size="12" fill="#8a7a6a">9月</text><text x="582.7" y="250" text-anchor="middle" font-size="12" fill="#8a7a6a">10月</text><text x="641.4" y="250" text-anchor="middle" font-size="12" fill="#8a7a6a">11月</text><text x="700.0" y="250" text-anchor="middle" font-size="12" fill="#8a7a6a">12月</text></svg></section>
 <section class="panel"><h2><i style="background:#7a1f2b"></i>LINE 群發開封率趨勢</h2><p class="sub">整體開封率 29.1%，4月無群發。</p><svg viewBox="0 0 720 260" role="img"><line x1="55" x2="700" y1="20.0" y2="20.0" stroke="#eee2d5"/><text x="47" y="24.0" text-anchor="end" font-size="11" fill="#a08b76">40</text><line x1="55" x2="700" y1="71.2" y2="71.2" stroke="#eee2d5"/><text x="47" y="75.2" text-anchor="end" font-size="11" fill="#a08b76">30</text><line x1="55" x2="700" y1="122.5" y2="122.5" stroke="#eee2d5"/><text x="47" y="126.5" text-anchor="end" font-size="11" fill="#a08b76">20</text><line x1="55" x2="700" y1="173.8" y2="173.8" stroke="#eee2d5"/><text x="47" y="177.8" text-anchor="end" font-size="11" fill="#a08b76">10</text><line x1="55" x2="700" y1="225.0" y2="225.0" stroke="#eee2d5"/><text x="47" y="229.0" text-anchor="end" font-size="11" fill="#a08b76">0</text><path d="M55.0,103.5 L113.6,48.8 L172.3,109.5 L289.5,46.7 L348.2,84.2 L406.8,61.4 L465.5,55.3 L524.1,67.5 L582.7,85.7 L641.4,76.6" fill="none" stroke="#7a1f2b" stroke-width="3" stroke-linejoin="round"/><circle cx="55.0" cy="103.5" r="4" fill="#7a1f2b"><title>1月 24.0%</title></circle><circle cx="113.6" cy="48.8" r="4" fill="#7a1f2b"><title>2月 34.8%</title></circle><circle cx="172.3" cy="109.5" r="4" fill="#7a1f2b"><title>3月 22.8%</title></circle><circle cx="289.5" cy="46.7" r="4" fill="#7a1f2b"><title>5月 35.2%</title></circle><circle cx="348.2" cy="84.2" r="4" fill="#7a1f2b"><title>6月 27.8%</title></circle><circle cx="406.8" cy="61.4" r="4" fill="#7a1f2b"><title>7月 32.3%</title></circle><circle cx="465.5" cy="55.3" r="4" fill="#7a1f2b"><title>8月 33.5%</title></circle><circle cx="524.1" cy="67.5" r="4" fill="#7a1f2b"><title>9月 31.1%</title></circle><circle cx="582.7" cy="85.7" r="4" fill="#7a1f2b"><title>10月 27.5%</title></circle><circle cx="641.4" cy="76.6" r="4" fill="#7a1f2b"><title>11月 29.3%</title></circle><text x="55.0" y="250" text-anchor="middle" font-size="12" fill="#8a7a6a">1月</text><text x="113.6" y="250" text-anchor="middle" font-size="12" fill="#8a7a6a">2月</text><text x="172.3" y="250" text-anchor="middle" font-size="12" fill="#8a7a6a">3月</text><text x="230.9" y="250" text-anchor="middle" font-size="12" fill="#8a7a6a">4月</text><text x="289.5" y="250" text-anchor="middle" font-size="12" fill="#8a7a6a">5月</text><text x="348.2" y="250" text-anchor="middle" font-size="12" fill="#8a7a6a">6月</text><text x="406.8" y="250" text-anchor="middle" font-size="12" fill="#8a7a6a">7月</text><text x="465.5" y="250" text-anchor="middle" font-size="12" fill="#8a7a6a">8月</text><text x="524.1" y="250" text-anchor="middle" font-size="12" fill="#8a7a6a">9月</text><text x="582.7" y="250" text-anchor="middle" font-size="12" fill="#8a7a6a">10月</text><text x="641.4" y="250" text-anchor="middle" font-size="12" fill="#8a7a6a">11月</text><text x="700.0" y="250" text-anchor="middle" font-size="12" fill="#8a7a6a">12月</text></svg></section>
 <section class="panel"><h2>每月關鍵數字</h2><p class="sub">只呈現一覽重點，細部發文數據留存在總表。</p>
-<table><tr><th>月份</th><th>FB 粉專瀏覽</th><th>官網 GA 瀏覽</th><th>LINE 開封率</th></tr><tr><td>1月</td><td>24,281</td><td>13,837</td><td>24.0%</td></tr><tr><td>2月</td><td>24,986</td><td>12,500</td><td>34.8%</td></tr><tr><td>3月</td><td>21,791</td><td>14,737</td><td>22.8%</td></tr><tr><td>4月</td><td>19,065</td><td>12,869</td><td>—</td></tr><tr><td>5月</td><td>17,441</td><td>12,561</td><td>35.2%</td></tr><tr><td>6月</td><td>13,402</td><td>13,071</td><td>27.8%</td></tr><tr><td>7月</td><td>16,863</td><td>12,914</td><td>32.3%</td></tr><tr><td>8月</td><td>13,439</td><td>9,961</td><td>33.5%</td></tr><tr><td>9月</td><td>13,629</td><td>6</td><td>31.1%</td></tr><tr><td>10月</td><td>19,019</td><td>1</td><td>27.5%</td></tr><tr><td>11月</td><td>11,453</td><td>8,131</td><td>29.3%</td></tr><tr><td>12月</td><td>待補</td><td>2,720</td><td>—</td></tr></table></section>
+<table id="monthTable"><tr><th>月份</th><th>FB 粉專瀏覽</th><th>官網 GA 瀏覽</th><th>LINE 開封率</th></tr><tr><td>1月</td><td>24,281</td><td>13,837</td><td>24.0%</td></tr><tr><td>2月</td><td>24,986</td><td>12,500</td><td>34.8%</td></tr><tr><td>3月</td><td>21,791</td><td>14,737</td><td>22.8%</td></tr><tr><td>4月</td><td>19,065</td><td>12,869</td><td>—</td></tr><tr><td>5月</td><td>17,441</td><td>12,561</td><td>35.2%</td></tr><tr><td>6月</td><td>13,402</td><td>13,071</td><td>27.8%</td></tr><tr><td>7月</td><td>16,863</td><td>12,914</td><td>32.3%</td></tr><tr><td>8月</td><td>13,439</td><td>9,961</td><td>33.5%</td></tr><tr><td>9月</td><td>13,629</td><td>6</td><td>31.1%</td></tr><tr><td>10月</td><td>19,019</td><td>1</td><td>27.5%</td></tr><tr><td>11月</td><td>11,453</td><td>8,131</td><td>29.3%</td></tr><tr><td>12月</td><td>待補</td><td>2,720</td><td>—</td></tr></table></section>
 <div class="note"><b>本月重點：</b>官網 GA 已恢復統計（12/1–12/16 瀏覽 2,720）；FB 12月成效月底補抓；西門院 LINE 推播成效發送後匯入；Threads Views 待補抓，不估算。</div>
-</main><footer>慈愛動物醫院 社群流量一覽｜資料來源：社群流量一覽總表</footer></body></html>
+</main><footer>慈愛動物醫院 社群流量一覽｜資料來源：社群流量一覽總表</footer>
+<script>
+const DATA=[
+{fb:24281,ga:13837,line:"24.0%"},
+{fb:24986,ga:12500,line:"34.8%"},
+{fb:21791,ga:14737,line:"22.8%"},
+{fb:19065,ga:12869,line:"—"},
+{fb:17441,ga:12561,line:"35.2%"},
+{fb:13402,ga:13071,line:"27.8%"},
+{fb:16863,ga:12914,line:"32.3%"},
+{fb:13439,ga:9961,line:"33.5%"},
+{fb:13629,ga:6,line:"31.1%"},
+{fb:19019,ga:1,line:"27.5%"},
+{fb:11453,ga:8131,line:"29.3%"},
+{fb:null,ga:2720,line:"—"}];
+const fmt=n=>n==null?"待補":n.toLocaleString("zh-TW");
+const sel=document.getElementById("monthSel");
+DATA.forEach((d,i)=>{const o=document.createElement("option");o.value=i;o.textContent=(i+1)+"月";sel.appendChild(o);});
+sel.value=11;
+function setMode(mode){
+ document.getElementById("btnYear").classList.toggle("active",mode==="year");
+ document.getElementById("btnMonth").classList.toggle("active",mode==="month");
+ const rows=document.querySelectorAll("#monthTable tr");
+ rows.forEach(r=>r.classList.remove("hl"));
+ if(mode==="year"){
+  document.getElementById("modeNote").textContent="目前顯示：全年累計";
+  kFbLabel.textContent="Facebook 粉專瀏覽（1–11月累計）";kFb.textContent="195,369";kFbNote.textContent="12月成效月底補抓";
+  kGaLabel.textContent="官網 GA 瀏覽（全年累計）";kGa.textContent=fmt(DATA.reduce((a,d)=>a+d.ga,0));kGaNote.textContent="12/1–12/16 瀏覽 2,720";
+  kLineLabel.textContent="LINE 群發整體開封率";kLine.textContent="29.1%";kLineNote.textContent="點擊率 2.46%";
+  kThLabel.textContent="Threads 12月貼文";kTh.textContent="9 篇";kThNote.textContent="Views 待補抓";
+ }else{
+  const i=+sel.value,d=DATA[i],m=(i+1)+"月";
+  document.getElementById("modeNote").textContent="目前顯示：單月份（"+m+"）";
+  kFbLabel.textContent="Facebook 粉專瀏覽（"+m+"）";kFb.textContent=fmt(d.fb);kFbNote.textContent=i===11?"12月成效月底補抓":"單月份數據";
+  kGaLabel.textContent="官網 GA 瀏覽（"+m+"）";kGa.textContent=fmt(d.ga);kGaNote.textContent=i===11?"統計至 12/16，活躍使用者 1,873":"單月份數據";
+  kLineLabel.textContent="LINE 群發開封率（"+m+"）";kLine.textContent=d.line;kLineNote.textContent=d.line==="—"?"該月無群發／待匯入":"單月份數據";
+  kThLabel.textContent="Threads 貼文（"+m+"）";kTh.textContent=i===11?"9 篇":"—";kThNote.textContent=i===11?"Views 待補抓":"尚無逐月數據";
+  if(rows[i+1])rows[i+1].classList.add("hl");
+ }
+}
+setMode("year");
+</script>
+</body></html>
