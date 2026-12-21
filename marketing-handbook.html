@@ -1,0 +1,41 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>慈愛動物醫院｜年度行銷工作手冊</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;color:#203752;font:16px/1.85 system-ui,"Microsoft JhengHei",sans-serif}header,main{width:min(1100px,90%);margin:auto}header,nav,summary{display:flex;align-items:center}header{justify-content:space-between;padding:21px 0;border-bottom:1px solid #dde3eb;letter-spacing:2px}button{cursor:pointer;background:none;border:0;color:inherit;font:inherit}button:hover{color:#ad6048}h1,h2,h3{font-family:Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;letter-spacing:.09em}h1{font-size:clamp(27px,4vw,49px);margin:0}small{color:#687f99;letter-spacing:.28em;font-size:12px}.hero{padding:46px 0 35px}.hero p{color:#566879;margin:14px 0 0}nav{gap:12px;display:grid;grid-template-columns:repeat(5,1fr)}nav button{background:#f4f6f8;border-radius:5px;padding:20px 4px 16px;font-weight:500}svg{display:block;margin:0 auto 10px;width:38px;height:38px;stroke:currentColor;fill:none;stroke-width:1.3;stroke-linejoin:round;stroke-linecap:round}nav button[aria-pressed=true]{background:#233e5c;color:white}section{margin:40px 0 70px}h2{font-size:28px;margin:0}h2 i,summary i{font:italic 21px Georgia;color:#aa6049;margin-right:16px}article{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}article button{font-size:14px;text-decoration:underline;text-underline-offset:6px}details{border-top:1px solid #d7dfe6}summary{cursor:pointer;list-style:none;padding:21px 0;font-size:19px;font-weight:600}summary::-webkit-details-marker{display:none}summary:after{content:'＋';margin-left:auto;font-weight:400}details[open] summary:after{content:'−'}ol{margin:0 0 22px 46px;padding-left:22px;color:#36485a}li{padding:4px 0 4px 9px}li::marker{color:#7993ac}aside{background:#faf5f1;padding:13px 20px;margin:0 0 25px 45px}aside b{color:#99583f;margin-right:16px}footer{font-size:14px;border-top:1px solid #ddd;padding:18px 0 40px;color:#566879}header b:before{content:'✚';color:#b8705a;margin-right:12px} @media(max-width:680px){nav{gap:4px}nav button{font-size:13px;padding:13px 0;letter-spacing:0}svg{width:27px;height:27px}header{font-size:14px}.hero{padding:26px 0}small{font-size:10px}h2{font-size:23px}summary{font-size:17px}ol{margin-left:0}aside{margin-left:0}section{margin:28px 0}body{font-size:15px}}@media print{nav,button,summary:after{display:none}section{break-before:page}section:first-child{break-before:auto}details{break-inside:avoid}body{font-size:11pt}.hero{padding:15px 0}}
+</style>
+<header><b>慈愛動物醫院</b><button onclick="print()">列印全部 ↗</button></header>
+<main><div class="hero"><h1>年度行銷工作手冊</h1><small>MARKETING HANDBOOK</small><p>從每月衛教邀稿、社群發布到活動到院追蹤，依工作項目查看執行步驟與交付內容。</p></div><nav aria-label="工作分類"></nav><div id="pages"></div><footer>本頁整理作業流程，未連接 Muse、Google 或院內系統。標示「建議」的項目供團隊確認後採用。</footer></main>
+<script>
+const data=[
+['內容行銷','M7 3H25L34 12V36H7Z M25 3V12H34 M13 17H28 M13 23H26 M13 29H21',
+['盤點舊文與分級改寫','彙整官網文章。','分類。','依飼主常問的問題重寫標題與小標，開頭先回答核心問題，再補充照護重點與就醫時機。醫療內容交由獸醫師確認。','建議產出｜文章清冊，逐篇標記分級、負責人、改寫進度與上架日期。'],
+['每月邀稿與稿費','北區 → 中區 → 南區輪替，每月邀請一位院所獸醫師撰寫 1 篇，由獸醫師依臨床專業提案。','新稿沿用一致的衛教架構與親切、專業的語氣。依主題搭配合適的廠商商品，由獸醫師確認內容。','文章上架後同步曝光於 Facebook、官方網站及東森寵物 APP。','交付與請款｜記錄作者、院所、上架日與連結。正式上架後申請每篇 1,000 元稿費，預計次月 15 日匯款。'],
+['追蹤搜尋曝光與舊文導流','將文章重點改成社群圖卡，貼文附上官網全文連結，讓飼主能延伸閱讀。','建議每月比較改寫前後相同天數的自然搜尋曝光、點擊、平均排名及社群導入流量（SEO）。','追蹤 AI 搜尋能見度（GEO）時，使用固定問題，記錄日期、平台及回答是否引用官網，與自然搜尋排名分開檢視。','建議產出｜每月列出流量變化與下一批待更新文章。']],
+['社群行銷','M4 8H36V35H4Z M4 16H36 M12 4V12 M28 4V12 M11 22H14 M19 22H22 M27 22H30 M11 28H14 M19 28H22',
+['排定社群發文月曆','先標記活動開跑、截止與院所公告日期，再安排每月新衛教、舊文改寫及講座報名貼文。','依各平台安排發布日期與時間，逐週檢查發文空檔及同日重複推播。'],
+['從素材準備到發布','以 GPT 協助發想主題、溝通角度及初步素材，再由設計人員使用專業製圖軟體完稿。','核對院所、活動日期、方案、報名連結及品牌風格，再透過 Muse 的 AI 功能分平台擬稿。','FB 用圖文說明活動，LINE 保留重點與行動連結，APP 使用短文加連結，不放表情符號。','在 Muse 排定發布與推播時間，同步記錄明細。發布後檢查實際畫面與連結。','交付內容｜各平台完稿、文案與發布紀錄。'],
+['回顧曝光與導流','Muse 每日自動更新 LINE 帳號維運數據。檢視新增好友與新增綁定時，與累計人數分開記錄。','每月按平台回顧前月曝光、連結點擊及官網導流，找出值得延伸的主題。','建議產出｜將調整後的主題、時段與文案方向排入下月月曆。']],
+['活動行銷','M13 7H5V37H35V7H27 M13 4H27V11H13Z M20 16V26 M15 21H25 M12 31H28',
+['年度活動與新健檢方案','彙整年度活動檔期與參與院所，初擬新健檢方案，列出適用對象、檢查項目、費用及預約方式。','方案定稿後確認各院執行條件，完成院內文宣、社群排程與回報表，再正式開跑。','建議產出｜年度活動表、定案方案及各院執行說明。'],
+['社群與文宣視覺標準化','以暖色調為主，訂定品牌配色、標題層級、字體與版面規範。','優先試作全方位健檢活動海報。個別院所提出需求後，再試作該院獨立醫療活動海報。','檢查資訊層級、文字易讀性與暖色搭配後定案，提供各院共用。','交付內容｜視覺規範與可重複使用的海報版型。可依活動內容、資訊量及院所現場條件調整。'],
+['三總院講座與大型健檢活動','台南總院先行。活動日期待確認，確認後比照過往模式安排講座與大型健檢活動文宣。','同步洽詢台北、台中總院院長，分別確認講座時間與講者，再安排宣傳檔期。','確認主題、地點、名額及報名方式，製作院內海報及社群圖文，測試報名連結後發布。','待確認｜台南活動日期，以及台北、台中講座時間與講者。'],
+['院所回報與到院轉換','建議各院依活動、院所及日期回報報名、預約、實際到院與現場直接參加人數。','院內先核對重複報名與到院紀錄。只將去識別的彙總數交由 AI 分析各院差異，再由人員核對合計。','有報名的活動，建議以已報名且實際到院的不重複人數 ÷ 有效報名的不重複人數 × 100% 計算。現場參加另列。','建議產出｜各院活動成效表，附異常項目與下次調整措施。']],
+['口碑管理','M5 5H35V29H16L7 36V29H5Z M20 9L23 14L29 15L25 19L26 25L20 22L14 25L15 19L11 15L17 14Z',
+['院長版評論週報','每週依院所彙整 Google 新增評論，由 AI 分類後自動產出院長版週報。','建議依醫療溝通、服務態度、候診、費用及環境分類。涉及醫療爭議或個資的內容交由院方人工確認。','建議週報｜新增評論數、主要議題、待處理事項、負責人與前週追蹤進度。'],
+['每月維護 Google 商家資訊','逐院核對電話、地址、營業時間、特殊休診日、服務項目及官網連結。','向院所確認異動內容，更新後從公開頁面複查。','建議紀錄｜院所、檢查日期、異動內容及複查結果。']],
+['例行工作','M36 20A16 16 0 1 1 4 20A16 16 0 1 1 36 20 M20 10V20L28 25',
+['每日｜LINE 維運','Muse 自動更新帳號數據，檢查各院資料是否齊全。','檢核｜區分零筆、未提供、累計及新增。'],
+['每月｜邀稿、月曆與回顧','輪替邀稿 1 篇，安排發文月曆，檢視前月曝光、導流與搜尋表現，逐院更新 Google 商家資訊。','稿費｜上架後請款，每篇 1,000 元，預計次月 15 日匯款。'],
+['依活動檔期｜宣傳與回報','方案定稿後安排文宣、報名與推播。活動結束後核對各院到院數及轉換。','建議檢核｜回報缺漏、分母定義及改善事項。']]]
+const nav=document.querySelector('nav'),pages=document.querySelector('#pages')
+data.forEach(([name,path,...rows],i)=>{
+nav.innerHTML+='<button onclick="show('+i+')"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="'+path+'"/></svg>'+name+'</button>'
+pages.innerHTML+='<section><article><h2><i>0'+(i+1)+'</i>'+name+'</h2><button onclick="toggleAll(this)">全部展開</button></article>'+rows.map(([title,...lines],j)=>{let [label,note]=lines.at(-1).includes('｜')?lines.pop().split('｜'):[];return '<details '+(j?'':'open')+'><summary><i>0'+(j+1)+'</i>'+title+'</summary><ol>'+lines.map(l=>'<li>'+l+'</li>').join('')+'</ol>'+(note?'<aside><b>'+label+'</b>'+note+'</aside>':'')+'</details>'}).join('')+'</section>'})
+const sections=[...pages.children]
+function show(i){sections.forEach((s,j)=>{s.hidden=i!==j;nav.children[j].setAttribute('aria-pressed',i===j)})}
+function toggleAll(b){let ds=[...b.closest('section').querySelectorAll('details')],open=ds.some(d=>!d.open);ds.forEach(d=>d.open=open)}
+sections.forEach(s=>s.querySelectorAll('details').forEach(d=>d.ontoggle=()=>s.querySelector('button').textContent=s.querySelector('details:not([open])')?'全部展開':'全部收合'))
+show(0)
+let state
+onbeforeprint=()=>{state=[...document.querySelectorAll('section,details')].map(e=>{let k=e.tagName==='SECTION'?'hidden':'open',v=e[k];e[k]=k==='open';return ()=>e[k]=v})}
+onafterprint=()=>state?.forEach(f=>f())
+</script></html>
