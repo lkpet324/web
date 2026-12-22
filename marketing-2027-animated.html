@@ -21,10 +21,7 @@ body{color:#402e25;--rust:#ac4923;--line:1px solid #eadbd0}.hero{background:#fff
 <path stroke="#100f0e" fill="none" d="M304 282 Q323 274 311.5 258 M285 264 Q299 265.5 311.5 258"/>
 <path id="tongue" fill="#f49790" stroke="#1b1411"/>
 <path id="crease" fill="none" stroke="#ba5450" stroke-width="1.45"/>
-</g><path fill="white" d="M344 36H550V219H488L461 233L438 216L414 223H344Z"/>
-<path fill="white" stroke="#141414" stroke-width="2.6" d="M437 220L439 177H485L492 220"/>
-<g id="portrait" stroke="#171717" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"></g>
-<g id="eyes"></g></svg></div></div>
+</g><g id="eyes"></g></svg></div></div>
 <nav aria-label="章節目錄"></nav><main></main><div class="pager"><button id="prev">上一章</button><span></span><button id="next">下一章</button></div>
 <footer>本手冊僅說明作業流程，未連接 Muse、Google 或院內系統。標示「建議」的項目供團隊確認後採用。</footer>
 <script>
@@ -105,7 +102,7 @@ let saved
 onbeforeprint=()=>{saved=items.map(a=>a.state);[...main.children].forEach(s=>s.hidden=false);items.forEach((a,n)=>openRow(n,3,true))}
 onafterprint=()=>{saved.forEach((v,n)=>openRow(n,v,true));show(current)}
 const art=document.querySelector('.art'),motion=matchMedia('(prefers-reduced-motion: no-preference)')
-const faces=[[],[[267.9,235.7,-27,'#ffd3ab',5]],[[625.4,264.4,23,'#cad5df',5]]]
+const faces=[[[394,164.7,-24,'white',3.8],[423,158.6,-22,'white',5]],[[267.9,235.7,-27,'#ffd3ab',5]],[[625.4,264.4,23,'#cad5df',5]]]
 const blinks=faces.map((points,i)=>({next:[1600,6100,2400][i],duration:[215,330,490][i],nodes:points.map(([x,y,a,c,w])=>{
  const g=document.createElementNS('http://www.w3.org/2000/svg','g')
  g.setAttribute('transform','translate('+x+' '+y+') rotate('+a+')')
@@ -131,49 +128,17 @@ function pant(t){
  crease.style.opacity=z
  tongue.style.opacity=Math.min(1,z*8)
 }
-const headNode=document.querySelector('#portrait')
-const smooth=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)}
-function look(t){
- const k=t%11300
- const ease=v=>.5-.5*Math.cos(Math.PI*Math.max(0,Math.min(1,v)))
- const gaze=2*(ease((k-3050)/1080)-ease((k-8440)/1120))-1
- const direction=2*(ease((k-3240)/2110)-ease((k-8650)/2180))-1
- const nod=Math.sin(Math.PI*ease((k-1150)/1510))+Math.sin(Math.PI*ease((k-6040)/1620))
- const q=direction*(.54+.023*Math.sin(t*.0018))+.012*Math.sin(t*.003)
- const angle=direction*(3.05+.85*nod)+.32*Math.sin(t*.00165)
- const tilt=nod*1.35+.45*Math.sin(t*.0021)+.7*direction*direction
- const cx=453+q*8, chin=453+q*21, brow=453+q*26, gap=21-5*q*q, nose=453+q*36
- const blink=1-Math.max(...[1410,4390,6500,9880].map(b=>ease(1-Math.abs(k-b)/(k<b?114:170))))
- const part=431+q*20
- const eyes=[-1,1].map(side=>{
- const arch=brow+side*gap, x=arch+gaze*4.7-1.1*direction
- const y=156+1.6*side*q,dy=2.9+.7*gaze+.45*nod
- return `<path d="M${arch-6} ${y-14} q6 -3 12 0" stroke-width="2" fill="none"/>
- <ellipse cx="${x}" cy="${y+dy}" rx="3.25" ry="${4.25*blink}" fill="#171717" stroke="none"/>
- <path d="M${x-4} ${y+dy} q4 3 8 0" fill="none" opacity="${1-smooth(blink/.48)}"/>`
- }).join('')
- const L=cx-54,R=cx+54
- headNode.setAttribute('transform','translate('+(3*q)+' '+tilt+') rotate('+angle+' 458 189)')
- headNode.innerHTML=`
- <path fill="#242424" stroke="none" d="M377 166 Q360 152 379 116 C393 73 417 52 451 52 C497 51 518 88 528 133 Q546 176 526 189 Q532 179 530 161 Q529 196 496 201 L504 193 Q484 210 449 195 Q411 213 393 200 L398 206 Q368 199 380 164 Q372 185 377 196 Q363 187 377 166"/>
- <path d="M${L} 145 C${L} 69 ${R} 69 ${R} 145 L${R} 167 C${R} 193 ${chin+15} 212 ${chin} 212 C${chin-15} 212 ${L} 191 ${L} 168Z" fill="white"/>
- <path fill="#242424" stroke="none" d="M${L-7} 165 Q${L-17} 83 453 68 Q${R+13} 74 ${R+5} 163 L${R-5} 143 C${R-25} 141 ${part+20} 133 ${part} 98 Q${part+3} 120 ${part+25} 137 Q${part-2} 124 ${part-3} 99 Q${L-6} 125 ${L+1} 163Z"/>
- ${[-1,1].map(s=>`<g transform="translate(${cx+s*53} 155) scale(${s*(.52-.48*q*s)} 1)"><path d="M-2 -10 C8 -25 21 -9 14 5 Q10 15 -1 14" fill="white"/><path d="M6 -6 q-5 3 -4 9 q1 -6 5 -3" fill="none" stroke-width="1.9"/></g>`).join('')}
- ${eyes}
- <path d="M${nose} 169 l${q*3} 7 l${-q*5} 2 M${brow-8} 189 q9 ${7+nod*3} 18 -1" fill="none" stroke-width="2.3"/>`
-}
-
 let frame,last=-100,elapsed=0
 function animate(now){
  frame=requestAnimationFrame(animate)
  if(now-last<15)return
- elapsed+=Math.min(now-last,60);last=now;wag(elapsed);pant(elapsed);look(elapsed)
- for(const f of blinks.slice(1)){
+ elapsed+=Math.min(now-last,60);last=now;wag(elapsed);pant(elapsed)
+ for(const f of blinks){
  const dog=f===blinks[1],time=elapsed%11300
  const response=(time-(dog?1990:6700))/f.duration
  let p=(elapsed-f.next)/f.duration
  if(p>1){f.next=elapsed+3600+Math.random()*3400;p=-1}
- if(response>-3&&response<4)p=response>=0&&response<=1?response:-1
+ if(f!==blinks[0]&&response>-3&&response<4)p=response>=0&&response<=1?response:-1
  for(const g of f.nodes){
  g.style.display=p<0?'none':''
  if(p<0)continue
