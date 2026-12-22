@@ -511,6 +511,47 @@ applyAll=function(mode,i){
   if(sc)sc.textContent=mode==="year"?"目前口徑：全年累計｜官方／總院／其他分院各 Top 10（依開封率）":"目前口徑："+(i+1)+"月｜官方／總院／其他分院該月入榜推播（依開封率）";
  }
 };
+
+// ===== 單月份稽核修正：數據與統計區間一律對應所選月份 =====
+const _applyMonthAudit=applyAll;
+applyAll=function(mode,i){
+ _applyMonthAudit(mode,i);
+ const days=[31,28,31,30,31,30,31,31,30,31,30,31];
+ const decCut={facebookItems:"12/22",facebookTop10:"12/22",threadsItems:"12/22",instagramItems:"12/22",lineItems:"12/18",lineLatestBroadcast:"12/18",lineTop10:"12/18",websiteItems:"12/16"};
+ document.querySelectorAll(".stat-interval").forEach(el=>{
+  if(mode==="year"){el.textContent=el.dataset.year;return;}
+  const panel=el.closest(".panel"), id=panel?panel.id:"";
+  if(id==="lineBranches"){el.textContent="統計區間：存量截至2026/12/16（無逐月資料）";return;}
+  if(i===11){el.textContent="統計區間：2026/12/01–"+(decCut[id]||"12/22")+"（非完整月，截止"+(decCut[id]||"12/22")+"）";return;}
+  el.textContent="統計區間：2026/"+String(i+1).padStart(2,"0")+"/01–"+String(i+1).padStart(2,"0")+"/"+days[i];
+ });
+ // 本月重點：單月不顯示全年口徑條目；非12月整區隱藏（CSS），12月只留12月條目
+ document.querySelectorAll(".note li").forEach(li=>{
+  li.style.display=(mode==="month"&&li.textContent.includes("整年度"))?"none":"";
+ });
+ // 每月快速瀏覽：單月淡化其他月份列，只突顯所選月
+ const mt=document.getElementById("monthTable");
+ if(mt)mt.querySelectorAll("tr").forEach(tr=>{
+  const first=tr.children[0]?tr.children[0].textContent.trim():"";
+  const isMonth=/^\d+月/.test(first);
+  tr.style.opacity=(mode==="month"&&isMonth&&!first.startsWith((i+1)+"月"))?"0.35":"";
+ });
+ // 趨勢圖12月同樣標亮/淡化
+ document.querySelectorAll("svg rect,svg circle").forEach(el=>{
+  const t=el.querySelector("title"); if(!t)return;
+  const m=t.textContent.match(/^(\d+)月/); if(!m)return;
+  el.classList.toggle("mode-dim",mode==="month"&&+m[1]!==i+1);
+  el.classList.toggle("mode-hl",mode==="month"&&+m[1]===i+1);
+ });
+ // 好友綁定存量口徑明示
+ const bp=document.getElementById("lineBranches");
+ if(bp&&mode==="month"){const sc=bp.querySelector(".mode-scope");
+  if(sc)sc.textContent=i===11?"目前口徑：12月｜好友數／綁定數為存量指標，截至 12/16，非12月流量統計":"目前口徑："+(i+1)+"月｜無逐月好友／綁定資料，不以12/16存量冒充該月";}
+ // GA 9-10月口徑
+ const wp=document.getElementById("websiteItems");
+ if(wp&&mode==="month"&&(i===8||i===9)){const sc=wp.querySelector(".mode-scope");
+  if(sc)sc.textContent="目前口徑："+(i+1)+"月｜官網轉換期統計中斷，該月數據不完整";}
+};
 setMode("year");
 </script>
 
