@@ -12,7 +12,13 @@ body{color:#402e25;--rust:#ac4923;--line:1px solid #eadbd0}.hero{background:#fff
 <defs><clipPath id="edge"><rect x="700" y="260" width="130" height="140.7"/></clipPath><clipPath id="coat"><path id="fur"/></clipPath></defs>
 <g clip-path="url(#edge)"><path fill="white" d="M719 306H780V402H733L737 380 732 361 719 338Z"/>
 <path id="tail" fill="#cad5df" stroke="#101214"/><path id="stripes" clip-path="url(#coat)" stroke="#52606c" stroke-width="4" fill="none"/></g>
-<g id="eyes"></g></svg></div></div>
+<g stroke-linecap="round" stroke-linejoin="round">
+<path fill="white" d="M310 260L314 256L331 264V289H310L309 280Z"/>
+<path fill="#ffd3ab" stroke="#14100d" d="M306 281 Q321 274 311.5 258 Q298 265.5 285 264 Q298 274 306 281" stroke-width="0"/>
+<path stroke="#100f0e" fill="none" d="M304 282 Q323 274 311.5 258 M285 264 Q299 265.5 311.5 258"/>
+<path id="tongue" fill="#f49790" stroke="#1b1411"/>
+<path id="crease" fill="none" stroke="#ba5450" stroke-width="1.45"/>
+</g><g id="eyes"></g></svg></div></div>
 <nav aria-label="章節目錄"></nav><main></main><div class="pager"><button id="prev">← 上一章</button><span></span><button id="next">下一章 →</button></div>
 <footer>本手冊僅說明作業流程，未連接 Muse、Google 或院內系統。標示「建議」的項目供團隊確認後採用。</footer>
 <script>
@@ -93,7 +99,7 @@ onbeforeprint=()=>{saved=items.map(a=>a.state);[...main.children].forEach(s=>s.h
 onafterprint=()=>{saved.forEach((v,n)=>openRow(n,v,true));show(current)}
 const art=document.querySelector('.art'),motion=matchMedia('(prefers-reduced-motion: no-preference)')
 const faces=[[[394,164.7,-24,'white',3.8],[423,158.6,-22,'white',5]],[[267.9,235.7,-27,'#ffd3ab',5]],[[625.4,264.4,23,'#cad5df',5]]]
-const blinks=faces.map((points,i)=>({next:[1600,3200,4700][i],duration:[215,240,490][i],nodes:points.map(([x,y,a,c,w])=>{
+const blinks=faces.map((points,i)=>({next:[1600,1980,4700][i],duration:[215,330,490][i],nodes:points.map(([x,y,a,c,w])=>{
  const g=document.createElementNS('http://www.w3.org/2000/svg','g')
  g.setAttribute('transform','translate('+x+' '+y+') rotate('+a+')')
  g.innerHTML='<ellipse rx="'+w+'" ry="5.8" fill="'+c+'"/><ellipse rx="3.05" ry="4.1" fill="#070707"/><path d="M-'+(w-.5)+' 0 Q0 3 '+(w-.5)+' 0" fill="none" stroke="#101010" stroke-linecap="round"/>'
@@ -107,11 +113,22 @@ function wag(t){
  tail.setAttribute('d',d);fur.setAttribute('d',d)
  stripes.setAttribute('d',[342,364,386].map((v,i)=>{const h=[741+.79*(bend+tip),749+.38*bend,749+.09*bend][i],j=v+(y-325)*[.8,.4,.1][i];return 'M'+(h-26)+' '+(j+10)+' Q'+h+' '+(j-11)+' '+(h+26)+' '+(j+[0,6,11][i])}).join(' '))
 }
+const tongue=document.getElementById('tongue'),crease=document.getElementById('crease')
+function pant(t){
+ const a=(t+520)%6100
+ const u=Math.max(0,Math.min(1,a/600,(3550-a)/650))
+ const z=u*u*(3-2*u)
+ const h=z*(26+2*Math.sin(t*.009)), x=311+z*8
+ tongue.setAttribute('d', 'M286 264 Q299 265.8 311.5 258 C'+(313+12*z)+' '+(260+h*.18)+' '+(x+12*z)+' '+(263+h)+' '+x+' '+(264+h)+' C'+(x-11*z)+' '+(265+h)+' 309 269 301 268 Q292 267 286 264Z')
+ crease.setAttribute('d','M309 264 Q314 267 315 '+(265+h*.41))
+ crease.style.opacity=z
+ tongue.style.opacity=Math.min(1,z*8)
+}
 let frame,last=-100,elapsed=0
 function animate(now){
  frame=requestAnimationFrame(animate)
  if(now-last<25)return
- elapsed+=Math.min(now-last,60);last=now;wag(elapsed)
+ elapsed+=Math.min(now-last,60);last=now;wag(elapsed);pant(elapsed)
  for(const f of blinks){
  let p=(elapsed-f.next)/f.duration
  if(p>1){f.next=elapsed+2800+Math.random()*4800;p=-1}
