@@ -198,6 +198,21 @@ body[data-mode="month"]:not([data-month="12"]) #lineBranches::after{content:"無
 .trend-latest-note{margin:7px 0 0;color:#7a1f2b;font-weight:800;font-size:13px}
 #monthTable tr.latest-month-row td{background:#fff1f2;border-top:2px solid #7a1f2b;border-bottom:2px solid #7a1f2b;font-weight:800}
 @media(max-width:760px){.cat{flex-basis:132px}.cat-all{flex-basis:178px}.cat-cal{flex-basis:158px}}
+
+/* 2026-12-22：行事曆獨立明顯入口 */
+.calendar-entry{display:flex;align-items:center;gap:18px;margin:0 0 16px;padding:20px 22px;border:2px solid #7a1f2b;border-radius:20px;background:linear-gradient(135deg,#fff7ed,#fff);box-shadow:0 10px 28px rgba(122,31,43,.14)}
+.calendar-entry-icon{flex:0 0 auto;width:72px;height:72px}
+.calendar-entry-icon svg{width:72px;height:72px;display:block}
+.calendar-entry-main{flex:1;min-width:0}
+.calendar-entry-main h2{margin:0 0 5px;font-size:26px;color:#7a1f2b}
+.calendar-entry-main p{margin:0;color:#5f4a3d;line-height:1.55}
+.calendar-entry-stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.calendar-entry-stats span{background:#fff;border:1px solid #eadfce;border-radius:999px;padding:5px 11px;font-size:14px;color:#5f4a3d}
+.calendar-entry-stats b{color:#7a1f2b}
+.calendar-entry-btn{flex:0 0 auto;font:inherit;font-size:18px;font-weight:900;border:0;border-radius:999px;padding:15px 24px;background:#7a1f2b;color:#fff;cursor:pointer;box-shadow:0 7px 18px rgba(122,31,43,.28)}
+.calendar-entry-btn:hover{background:#641824}
+.calendar-entry-btn[aria-expanded="true"]{background:#fff;color:#7a1f2b;border:2px solid #7a1f2b}
+@media(max-width:760px){.calendar-entry{align-items:flex-start;flex-wrap:wrap;padding:17px}.calendar-entry-icon,.calendar-entry-icon svg{width:56px;height:56px}.calendar-entry-main h2{font-size:22px}.calendar-entry-btn{width:100%;padding:14px 20px}}
 </style></head><body>
 <header><div class="wrap"><h1>慈愛動物醫院｜社群流量一覽</h1><p>Facebook・LINE・Threads・Instagram・官網 GA　每月趨勢總覽（更新至 2026/12/22（FB/Threads/IG至12/21；LINE至12/18、GA至12/16待登入補抓））</p><div class="header-socs"><span><svg class="soc-ic-sm" viewBox="0 0 24 24" role="img" aria-label="Facebook"><circle cx="12" cy="12" r="11" fill="#1877F2"/><path d="M15.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.6-.1-1.4-.2-2.2-.2-2.2 0-3.7 1.3-3.7 3.8V11H10v3h2.5v7h3z" fill="#fff"/></svg>Facebook</span><span><svg class="soc-ic-sm" viewBox="0 0 24 24" role="img" aria-label="LINE"><rect x="1" y="1" width="22" height="22" rx="6" fill="#06C755"/><path d="M12 5.2c-3.9 0-7 2.5-7 5.6 0 2.8 2.4 5.1 5.7 5.5.2 0 .5.1.6.3l.2 1.5c0 .3.3.5.6.3l3-2.1c2.4-.8 3.9-2.6 3.9-5 0-3.1-3.1-5.6-7-5.6z" fill="#fff"/><text x="12" y="12.6" text-anchor="middle" font-family="Arial,sans-serif" font-size="4.6" font-weight="800" fill="#06C755">LINE</text></svg>LINE</span><span><svg class="soc-ic-sm" viewBox="0 0 24 24" role="img" aria-label="Threads"><rect x="1" y="1" width="22" height="22" rx="6" fill="#000"/><text x="12" y="17.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#fff">@</text></svg>Threads</span><span><svg class="soc-ic-sm" viewBox="0 0 24 24" role="img" aria-label="Instagram"><defs><linearGradient id="igg-soc-ic-sm" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".35" stop-color="#fa7e1e"/><stop offset=".65" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect x="1" y="1" width="22" height="22" rx="6" fill="url(#igg-soc-ic-sm)"/><rect x="6" y="6" width="12" height="12" rx="3.5" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.6" cy="7.4" r="1.2" fill="#fff"/></svg>Instagram</span><span><svg class="soc-ic-sm" viewBox="0 0 24 24" role="img" aria-label="官網"><circle cx="12" cy="12" r="11" fill="#b07d2b"/><circle cx="12" cy="12" r="7.5" fill="none" stroke="#fff" stroke-width="1.7"/><path d="M4.5 12h15M12 4.5c2.2 2 3.2 4.6 3.2 7.5S14.2 17.5 12 19.5c-2.2-2-3.2-4.6-3.2-7.5S9.8 6.5 12 4.5z" fill="none" stroke="#fff" stroke-width="1.5"/></svg>官網 GA</span></div></div></header>
 <main class="wrap">
@@ -213,6 +228,11 @@ body[data-mode="month"]:not([data-month="12"]) #lineBranches::after{content:"無
 <div class="card kpi kpi-line"><div class="kpi-head"><svg class="soc-ic" viewBox="0 0 24 24" role="img" aria-label="LINE"><rect x="1" y="1" width="22" height="22" rx="6" fill="#06C755"/><path d="M12 5.2c-3.9 0-7 2.5-7 5.6 0 2.8 2.4 5.1 5.7 5.5.2 0 .5.1.6.3l.2 1.5c0 .3.3.5.6.3l3-2.1c2.4-.8 3.9-2.6 3.9-5 0-3.1-3.1-5.6-7-5.6z" fill="#fff"/><text x="12" y="12.6" text-anchor="middle" font-family="Arial,sans-serif" font-size="4.6" font-weight="800" fill="#06C755">LINE</text></svg><span id="kLineLabel">LINE 群發開封率（官方／院所）</span></div><b id="kLine" style="font-size:23px;line-height:1.35">官方 29.81%｜院所 50.25%</b><span id="kLineNote">整年度累計：官方傳送64,733／開封19,296；13院傳送104,135／開封52,326</span></div>
 <div class="card kpi kpi-threads"><div class="kpi-head"><svg class="soc-ic" viewBox="0 0 24 24" role="img" aria-label="Threads"><rect x="1" y="1" width="22" height="22" rx="6" fill="#000"/><text x="12" y="17.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#fff">@</text></svg><span id="kThLabel">Threads 瀏覽次數（年度累計）</span></div><b id="kTh">61,764</b><span id="kThNote">2026/1/1–12/21；12月非完整月統計截止 12/21，不列入每月總數／平均</span></div>
 <div class="card kpi kpi-web"><div class="kpi-head"><svg class="soc-ic" viewBox="0 0 24 24" role="img" aria-label="官網"><circle cx="12" cy="12" r="11" fill="#b07d2b"/><circle cx="12" cy="12" r="7.5" fill="none" stroke="#fff" stroke-width="1.7"/><path d="M4.5 12h15M12 4.5c2.2 2 3.2 4.6 3.2 7.5S14.2 17.5 12 19.5c-2.2-2-3.2-4.6-3.2-7.5S9.8 6.5 12 4.5z" fill="none" stroke="#fff" stroke-width="1.5"/></svg><span id="kGaLabel">官網 GA 瀏覽（完整月總數）</span></div><b id="kGa">110,588</b><span id="kGaNote">12月非完整月（統計截止 12/16）瀏覽 2,720，不列入總數／平均</span></div>
+</section>
+<section class="calendar-entry" aria-label="社群排程行事曆入口">
+<div class="calendar-entry-icon"><svg viewBox="0 0 24 24" role="img" aria-label="社群排程行事曆"><rect x="1" y="1" width="22" height="22" rx="6" fill="#7a1f2b"/><rect x="5" y="6" width="14" height="13" rx="2" fill="#fff"/><path d="M5 10h14M8.5 4v4M15.5 4v4" stroke="#7a1f2b" stroke-width="1.8" stroke-linecap="round"/><circle cx="9" cy="14" r="1.3" fill="#1877F2"/><circle cx="12" cy="14" r="1.3" fill="#d62976"/><circle cx="15" cy="14" r="1.3" fill="#111"/></svg></div>
+<div class="calendar-entry-main"><h2>社群排程行事曆</h2><p>獨立查看每日 Facebook／Instagram／Threads 排程，可切換月份、篩選社群，點選日期看當日時間與狀態。</p><div class="calendar-entry-stats"><span>共 <b>28</b> 篇</span><span>已發布 <b>12</b> 篇</span><span>已核准 <b>10</b> 篇</span><span>待核准 <b>6</b> 篇</span><span>2026/12/16–2027/01/03</span></div></div>
+<button type="button" class="calendar-entry-btn" id="calendarEntryBtn" aria-expanded="false" aria-controls="socialCalendar" onclick="toggleCalendar()">點選展開行事曆 ↓</button>
 </section>
 <nav class="cat-nav" aria-label="社群分類導覽">
 <a class="cat cat-fb" href="#zone-facebook"><div class="cat-head"><svg class="soc-ic" viewBox="0 0 24 24" role="img" aria-label="Facebook"><circle cx="12" cy="12" r="11" fill="#1877F2"/><path d="M15.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.6-.1-1.4-.2-2.2-.2-2.2 0-3.7 1.3-3.7 3.8V11H10v3h2.5v7h3z" fill="#fff"/></svg><b>Facebook</b></div><span>趨勢・項目・Top 10</span></a>
@@ -624,9 +644,10 @@ setMode("year");
 
 <script>
 function toggleCalendar(force){
- const panel=document.getElementById('socialCalendar'),btn=document.getElementById('calendarMenuBtn'),hint=document.getElementById('calendarMenuHint');
+ const panel=document.getElementById('socialCalendar'),btn=document.getElementById('calendarMenuBtn'),hint=document.getElementById('calendarMenuHint'),entryBtn=document.getElementById('calendarEntryBtn');
  const open=typeof force==='boolean'?force:panel.hidden;
  panel.hidden=!open;btn.setAttribute('aria-expanded',String(open));hint.textContent=open?'點選收合行事曆':'點選展開每日排程';
- if(open)panel.scrollIntoView({behavior:'smooth',block:'start'});else btn.scrollIntoView({behavior:'smooth',block:'center'});
+ if(entryBtn){entryBtn.setAttribute('aria-expanded',String(open));entryBtn.textContent=open?'收合行事曆 ↑':'點選展開行事曆 ↓';}
+ if(open)panel.scrollIntoView({behavior:'smooth',block:'start'});else if(entryBtn)entryBtn.scrollIntoView({behavior:'smooth',block:'center'});else btn.scrollIntoView({behavior:'smooth',block:'center'});
 }
 </script></body></html>
