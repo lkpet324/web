@@ -135,15 +135,22 @@ const headNode=document.querySelector('#portrait')
 const smooth=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)}
 function look(t){
  const k=t%11300
- const facing=k=>2*(smooth((k-3280)/1480)-smooth((k-8840)/1410))-1
- const q=facing(k),eye=facing(k+220),a=Math.abs(q),nod=Math.sin(Math.PI*smooth((k-1420)/960))+Math.sin(Math.PI*smooth((k-6190)/1170))
- const angle=q*(7+nod*3)+.6*Math.sin(t*.002), tilt=nod*2+1.8*a
- const cx=453+q*9, chin=453+q*22, brow=453+q*28, gap=21-5*q*q, nose=453+q*37
- const blink=1-Math.max(...[1350,3760,6340,9320].map(b=>Math.max(0,1-Math.abs(k-b)/126)))
- const part=431+q*26
+ const ease=v=>.5-.5*Math.cos(Math.PI*Math.max(0,Math.min(1,v)))
+ const gaze=2*(ease((k-3050)/1080)-ease((k-8440)/1120))-1
+ const direction=2*(ease((k-3240)/2110)-ease((k-8650)/2180))-1
+ const nod=Math.sin(Math.PI*ease((k-1150)/1510))+Math.sin(Math.PI*ease((k-6040)/1620))
+ const q=direction*(.54+.023*Math.sin(t*.0018))+.012*Math.sin(t*.003)
+ const angle=direction*(3.05+.85*nod)+.32*Math.sin(t*.00165)
+ const tilt=nod*1.35+.45*Math.sin(t*.0021)+.7*direction*direction
+ const cx=453+q*8, chin=453+q*21, brow=453+q*26, gap=21-5*q*q, nose=453+q*36
+ const blink=1-Math.max(...[1410,4390,6500,9880].map(b=>ease(1-Math.abs(k-b)/(k<b?114:170))))
+ const part=431+q*20
  const eyes=[-1,1].map(side=>{
- const x=brow+side*gap+(eye-q)*8,y=156+1.6*side*q
- return '<path d="M'+(x-6)+' '+(y-14)+' q6 -3 12 0" stroke-width="2" fill="none"/>'+(blink<.28?'<path d="M'+(x-4)+' '+y+' q4 3 8 0" fill="none"/>':'<ellipse cx="'+x+'" cy="'+y+'" rx="3.25" ry="'+4.25*blink+'" fill="#171717" stroke="none"/>')
+ const arch=brow+side*gap, x=arch+gaze*4.7-1.1*direction
+ const y=156+1.6*side*q,dy=2.9+.7*gaze+.45*nod
+ return `<path d="M${arch-6} ${y-14} q6 -3 12 0" stroke-width="2" fill="none"/>
+ <ellipse cx="${x}" cy="${y+dy}" rx="3.25" ry="${4.25*blink}" fill="#171717" stroke="none"/>
+ <path d="M${x-4} ${y+dy} q4 3 8 0" fill="none" opacity="${1-smooth(blink/.48)}"/>`
  }).join('')
  const L=cx-54,R=cx+54
  headNode.setAttribute('transform','translate('+(3*q)+' '+tilt+') rotate('+angle+' 458 189)')
@@ -159,7 +166,7 @@ function look(t){
 let frame,last=-100,elapsed=0
 function animate(now){
  frame=requestAnimationFrame(animate)
- if(now-last<25)return
+ if(now-last<15)return
  elapsed+=Math.min(now-last,60);last=now;wag(elapsed);pant(elapsed);look(elapsed)
  for(const f of blinks.slice(1)){
  const dog=f===blinks[1],time=elapsed%11300
