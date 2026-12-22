@@ -120,21 +120,43 @@ function createLiveCard({title,url,type,chapter,previewUrl}){
   const status=document.createElement('div');status.className='live-status';status.setAttribute('aria-live','polite');
   const wrap=document.createElement('div');wrap.className='summary-scroll';wrap.tabIndex=0;
   createSummaryTable(wrap,type==='lecture'?lectureSnapshot:articleSnapshot,type);
-  status.textContent='2026/12/22 核對版｜原檔預覽為雲端內容；簡表即時串接待啟用';
+  status.textContent='正在準備讀取雲端資料…';
   card.append(status,wrap);
-  if(type==='article'){
+  if(type==='article'||type==='lecture'){
    const refresh=document.createElement('button');refresh.type='button';refresh.textContent='重新讀取簡表';actions.prepend(refresh);
-   const read=()=>readArticleSummary(wrap,status);refresh.onclick=read;liveCards.push({chapter,read,loaded:false});
+   const read=()=>{if(status.dataset.loading==='1')return;status.dataset.loading='1';if(type==='lecture')readLectureSummary(wrap,status);else readArticleSummary(wrap,status)};refresh.onclick=read;liveCards.push({chapter,read,loaded:false});
   }
  }
  card.append(frame);return card
 }
 let requests=0;
+const LECTURE_LIVE_URL="https://script.google.com/macros/s/AKfycbyuNEyvnpBuYkHLC656arZjbkX19GpGyOaRdMWn0YCgqQ4ciLCsvf2DnGUCSLfAZ-xvRQ/exec";
+function readLectureSummary(host,status){
+ const key='lectureSummary'+(++requests);
+ const script=document.createElement('script');
+ let done=false;
+ const fallback=()=>status.dataset.lastSuccess?'即時資料暫時無法載入｜保留上次成功讀取：'+status.dataset.lastSuccess:'即時資料尚未載入｜顯示 2026/12/22 核對版，請開啟雲端原檔';
+ const finish=(message)=>{if(done)return;done=true;clearTimeout(timer);delete window[key];script.remove();delete status.dataset.loading;status.textContent=message};
+ status.textContent='正在讀取 Google 文件…';
+ window[key]=(res)=>{
+  try{
+   const rows=res?.rows;
+   if(res.ok!==true||!Array.isArray(rows)||rows.length<2||!Array.isArray(rows[0])||rows[0].length!==6||rows[0].some((h,i)=>h!==lectureSnapshot[0][i])||rows.slice(1).some(r=>!Array.isArray(r)||r.length!==6||r.some(v=>typeof v!=='string')))throw Error('資料格式不符');
+   const updated=new Date(res.readAt);if(!Number.isFinite(updated.getTime()))throw Error('更新日期不符');
+   createSummaryTable(host,rows,'lecture');
+   status.dataset.lastSuccess=updated.toLocaleString('zh-TW',{timeZone:'Asia/Taipei',hour12:false});
+   finish('即時讀取 Google 文件｜更新：'+status.dataset.lastSuccess);
+  }catch(e){finish(fallback())}
+ };
+ const timer=setTimeout(()=>finish(fallback()),20000);
+ script.onerror=()=>finish(fallback());
+ const u=new URL(LECTURE_LIVE_URL);u.searchParams.set('callback',key);u.searchParams.set('_',String(Date.now()));script.src=u.toString();document.head.append(script);
+}
 function readArticleSummary(host,status){
  const key='articleSummary'+(++requests);
  const script=document.createElement('script');
  let done=false;
- const finish=(message)=>{if(done)return;done=true;clearTimeout(timer);delete window[key];script.remove();if(message)status.textContent=message};
+ const finish=(message)=>{if(done)return;done=true;clearTimeout(timer);delete window[key];script.remove();delete status.dataset.loading;if(message)status.textContent=message};
  status.textContent='正在讀取雲端資料…';
  window[key]=(res)=>{
   try{
@@ -145,11 +167,13 @@ function readArticleSummary(host,status){
    const join=(a,b)=>[a,b].filter(v=>v&&v!=='—').join(' ')||'—';
    const rows=[articleSnapshot[0],...data.map(r=>[r[0],r[1],join(r[2],r[3]),join(r[4],r[5]),r[6],r[7],r[8]||'—'])];
    createSummaryTable(host,rows,'article');
-   finish('即時讀取 Google 試算表｜更新：'+new Date().toLocaleString('zh-TW',{timeZone:'Asia/Taipei',hour12:false}));
-  }catch(e){finish('即時資料尚未載入｜顯示 2026/12/22 核對版，請開啟雲端原檔')}
+   status.dataset.lastSuccess=new Date().toLocaleString('zh-TW',{timeZone:'Asia/Taipei',hour12:false});
+   finish('即時讀取 Google 試算表｜更新：'+status.dataset.lastSuccess);
+  }catch(e){finish(fallback())}
  };
- const timer=setTimeout(()=>finish('即時資料尚未載入｜顯示 2026/12/22 核對版，請開啟雲端原檔'),12000);
- script.onerror=()=>finish('即時資料尚未載入｜顯示 2026/12/22 核對版，請開啟雲端原檔');
+ const fallback=()=>status.dataset.lastSuccess?'即時資料暫時無法載入｜保留上次成功讀取：'+status.dataset.lastSuccess:'即時資料尚未載入｜顯示 2026/12/22 核對版，請開啟雲端原檔';
+ const timer=setTimeout(()=>finish(fallback()),12000);
+ script.onerror=()=>finish(fallback());
  const u=new URL('https://docs.google.com/spreadsheets/d/1fqV7pQVNbTdQ8BxHn9FGEOnBU5pwNi2Q35APmxP7W0A/gviz/tq');
  u.searchParams.set('gid','2143627535');u.searchParams.set('range','B7:J20');u.searchParams.set('headers','1');u.searchParams.set('tqx','out:json;responseHandler:'+key);u.searchParams.set('_',String(Date.now()));script.src=u.toString();document.head.append(script);
 }
@@ -192,10 +216,12 @@ function openRow(n,m,force=false){
  box.parentElement.querySelector('article button').textContent=items.filter(x=>x.i===a.i).every(x=>x.state===3)?'全部收合':'全部展開'
 }
 function allRows(){let full=items.filter(x=>x.i===current).every(x=>x.state===3);items.forEach((a,n)=>{if(a.i===current)openRow(n,full?-1:3,true)})}
-function show(i){current=i;liveCards.filter(c=>c.chapter===i&&!c.loaded).forEach(c=>{c.loaded=true;c.read()});[...main.children].forEach((s,j)=>{s.hidden=i!==j;nav.children[j].setAttribute('aria-pressed',i===j)});document.querySelector('.pager span').textContent='0'+(i+1)+' / 05';prev.disabled=!i;next.classList.toggle('top',i===4);next.textContent=i===4?'回到目錄':'下一章';prev.style.visibility=i?'visible':'hidden'}
+function show(i){current=i;liveCards.filter(c=>c.chapter===i).forEach(c=>{c.loaded=true;c.read()});[...main.children].forEach((s,j)=>{s.hidden=i!==j;nav.children[j].setAttribute('aria-pressed',i===j)});document.querySelector('.pager span').textContent='0'+(i+1)+' / 05';prev.disabled=!i;next.classList.toggle('top',i===4);next.textContent=i===4?'回到目錄':'下一章';prev.style.visibility=i?'visible':'hidden'}
 prev.onclick=()=>{show(current-1);nav.scrollIntoView()}
 next.onclick=()=>{show((current+1)%5);nav.scrollIntoView()}
 show(0)
+// Reload visible cloud summary every minute; also refresh on chapter selection or on demand.
+setInterval(()=>{if(!document.hidden)liveCards.filter(c=>c.chapter===current).forEach(c=>c.read())},60000);
 let saved
 onbeforeprint=()=>{saved=items.map(a=>a.state);[...main.children].forEach(s=>s.hidden=false);items.forEach((a,n)=>openRow(n,3,true))}
 onafterprint=()=>{saved.forEach((v,n)=>openRow(n,v,true));show(current)}
