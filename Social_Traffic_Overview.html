@@ -335,7 +335,7 @@ const DATA=[
 {fb:13629,ga:6,lineOfficial:"31.5%",lineBranch:"48.47%"},
 {fb:19019,ga:1,lineOfficial:"27.5%",lineBranch:"49.15%"},
 {fb:11453,ga:8131,lineOfficial:"29.0%",lineBranch:"45.55%"},
-{fb:null,ga:2720,lineOfficial:"30.9%",lineBranch:"49.21%"}];
+{fb:10551,ga:2720,lineOfficial:"30.9%",lineBranch:"49.21%"}];
 const fmt=n=>n==null?"待補":n.toLocaleString("zh-TW");
 const sel=document.getElementById("monthSel");
 DATA.forEach((d,i)=>{const o=document.createElement("option");o.value=i;o.textContent=(i+1)+"月";sel.appendChild(o);});
@@ -430,7 +430,7 @@ function setMode(mode){
  }else{
   const i=+sel.value,d=DATA[i],m=(i+1)+"月";
   document.getElementById("modeNote").textContent="目前顯示：單月份（"+m+"）";
-  kFbLabel.textContent="Facebook 粉專瀏覽（"+m+"）";kFb.textContent=fmt(d.fb);kFbNote.textContent=i===11?"12月非完整月（統計截止 12/22）逐篇貼文瀏覽 10,551（19篇）【本次更新：含12/22冬至影片與22:00聲響夜】，已列入總數／平均（目前累計）":"單月份數據";
+  kFbLabel.textContent="Facebook 粉專瀏覽（"+m+"）";kFb.textContent=fmt(d.fb);kFbNote.textContent=i===11?"統計至 12/22（非完整月）":"單月份數據";
   kGaLabel.textContent="官網 GA 瀏覽（"+m+"）";kGa.textContent=fmt(d.ga);kGaNote.textContent=i===11?"非完整月，統計截止 12/16，活躍使用者 1,873；已列入總數／平均（目前累計）":((i===8||i===9)?"官網轉換期統計中斷，該月數據不完整":"單月份數據");
   kLineLabel.textContent="LINE 群發開封率（"+m+"，官方／院所）";kLine.textContent="官方 "+d.lineOfficial+"｜院所 "+d.lineBranch;kLineNote.textContent=i===11?"12月非完整月，統計截止 12/18，已列入總數／平均（目前累計）":(d.lineOfficial==="—"?"該月官方無群發；院所為該月開封率":"單月份數據（官方／院所分開）");
   kThLabel.textContent="Threads 瀏覽次數（"+m+"）";kTh.textContent=fmt(ITEMS.threads[0].values[i]);kThNote.textContent=i===11?"12/1–12/22；按讚數 2｜12月已發布7篇（至12/22）":"逐月連接器自動抓取（Asia/Taipei）";
