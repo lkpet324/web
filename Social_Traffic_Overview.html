@@ -703,11 +703,11 @@ applyAll=function(mode,i){
  const sub=lp.querySelector(":scope > p.sub");
  if(sub)sub.textContent=mode==="year"?"全年累計：官方／總院／其他分院各 Top 10，依開封率排序，不混排。":m+"訊息發送數據：官方／總院／其他分院分開列出當月全部推播訊息與傳送／開封／開封率，依開封率排序；逐則未匯入者標示待補。";
  const h3=lp.querySelector(":scope > h3:not(.panel-title)");
- if(h3)h3.childNodes.forEach(n=>{if(n.nodeType===3&&n.textContent.trim())n.textContent=mode==="year"?"LINE 推播表現佳（官方／總院／其他分院）":"LINE "+m+"訊息發送數據（官方／總院／其他分院）";});
+ if(h3){h3.style.display=mode==="month"?"none":"";if(mode==="year")h3.childNodes.forEach(n=>{if(n.nodeType===3&&n.textContent.trim())n.textContent="LINE 推播表現佳（官方／總院／其他分院）";});}
  const zone=document.querySelector("#zone-line .zone-head p");
  if(zone)zone.textContent=mode==="year"?"群發開封率（官方／院所分開）・院所再分總院（北／中／南）與其他院店・好友數・各院群發・表現佳推播 Top 10":"群發開封率（官方／院所分開）・院所再分總院（北／中／南）與其他院店・好友數・各院群發・"+m+"訊息發送數據";
  const sc=lp.querySelector(".mode-scope");
- if(sc)sc.textContent=mode==="year"?"目前口徑：全年累計｜官方／總院／其他分院各 Top 10（依開封率）":"目前口徑："+m+"｜LINE "+m+"訊息發送數據（官方／總院／其他分院分開，依開封率排序；逐則未匯入者標示待補）";
+ if(sc)sc.textContent=mode==="year"?"目前口徑：全年累計｜官方／總院／其他分院各 Top 10（依開封率）":"目前口徑："+m+"｜官方／總院／其他分院分開，依開封率排序；逐則未匯入者標示待補";
  if(mode==="month")lp.querySelectorAll("th").forEach(th=>{if(th.textContent==="排名")th.textContent="序號";});
 };
 </script></body></html>
