@@ -104,7 +104,7 @@ a{color:inherit}
 .event-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .event-card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:22px}
 .event-card h4{margin:0 0 10px;font-size:16px;color:#634c3f}
-.insight{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.insight ul{margin:8px 0 0;padding-left:22px;line-height:1.9}.insight li{margin:4px 0}.insight{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
 .insight article{background:linear-gradient(180deg,#fff,#fbf8f4);border:1px solid var(--line);border-radius:24px;padding:24px}
 .insight strong{display:block;font-family:"Noto Serif TC", Georgia, serif;font-size:24px;margin-bottom:10px;color:#3e3128}
 .insight p{margin:0;color:#67584c}
@@ -368,12 +368,12 @@ function renderConclusions(d){if(selectedMonth==='12'){
  const c=d.year26.find(x=>x.period.startsWith('12/')),p=d.decPrior;
  const count=d.oct.events.reduce((v,e)=>v+Number(e.count||0),0),amount=d.oct.events.reduce((v,e)=>v+Number(e.amount||0),0);
  const diff=c.revenue-p.revenue,r=getpct(c.revenue,p.revenue),avgChange=getpct(c.avg,p.avg);
- return '<div class="insight"><article><strong>① 同期及上月經營表現</strong><p>12/01–12/22 營業 '+fmt(c.days)+' 天、院休 '+fmt(c.closed)+' 天，總來客 '+fmt(c.visits)+' 人次、營收 '+money(c.revenue)+'。相較 11/01–11/16（營業 '+fmt(p.days)+' 天、院休 '+fmt(p.closed)+' 天、來客 '+fmt(p.visits)+' 人次、營收 '+money(p.revenue)+'），差額 '+money(diff)+'（'+signed(r,true)+'）。本期日均 '+money(c.avg)+'，上月同期 '+money(p.avg)+'（'+signed(avgChange,true)+'）。12 月仍屬部分月份。依目前日均營收與全月預估 21 個營業日推算，預估全月營收約 '+money(c.avg*21)+'（假設營業 19–23 天，約 '+money(c.avg*19)+'～'+money(c.avg*23)+'），實際仍須視後續營運調整。</p></article><article><strong>② 客源結構與導客活動</strong><p>活動參與 '+fmt(count)+' 筆，方案金額 '+money(amount)+'；寵物分類 '+fmt(d.oct.pet.reduce((v,x)=>v+Number(x.count||0),0))+' 筆、分類收益 '+money(d.oct.petTotal)+'；客戶來源分類 '+fmt(d.oct.sources.reduce((v,x)=>v+Number(x.count||0),0))+' 筆。分類收益與每日營收各依其欄位統計，不另行加總。</p></article></div>';
+ return '<div class="insight"><article><strong>① 同期及上月經營表現</strong><ul><li>12/01–12/22 營業 '+fmt(c.days)+' 天、院休 '+fmt(c.closed)+' 天，總來客 '+fmt(c.visits)+' 人次、營收 '+money(c.revenue)+'。</li><li>相較 11/01–11/16（營業 '+fmt(p.days)+' 天、院休 '+fmt(p.closed)+' 天、來客 '+fmt(p.visits)+' 人次、營收 '+money(p.revenue)+'），差額 '+money(diff)+'（'+signed(r,true)+'）。</li><li>本期日均 '+money(c.avg)+'，上月同期 '+money(p.avg)+'（'+signed(avgChange,true)+'）。</li><li>12 月仍屬部分月份。依目前日均營收與全月預估 21 個營業日推算，預估全月營收約 '+money(c.avg*21)+'（假設營業 19–23 天，約 '+money(c.avg*19)+'～'+money(c.avg*23)+'），實際仍須視後續營運調整。</li></ul></article><article><strong>② 客源結構與導客活動</strong><ul><li>活動參與 '+fmt(count)+' 筆，方案金額 '+money(amount)+'。</li><li>寵物分類 '+fmt(d.oct.pet.reduce((v,x)=>v+Number(x.count||0),0))+' 筆、分類收益 '+money(d.oct.petTotal)+'；客戶來源分類 '+fmt(d.oct.sources.reduce((v,x)=>v+Number(x.count||0),0))+' 筆。分類收益與每日營收各依其欄位統計，不另行加總。</li></ul></article></div>';
 }
 if(selectedMonth==='11'){
  const c=d.year26.find(x=>x.period.startsWith('11/')),p=octoberFirstFour();
  const n=d.oct.events.reduce((v,e)=>v+Number(e.count||0),0),amt=d.oct.events.reduce((v,e)=>v+Number(e.amount||0),0);
- return '<div class="insight"><article><strong>① 同期及上月經營表現</strong><p>11/01–11/30 營業 '+fmt(c.days)+' 天、院休 '+fmt(c.closed)+' 天，總來客 '+fmt(c.visits)+' 人次、營收 '+money(c.revenue)+'。與上月相同日期 10/01–10/30（營業 '+fmt(p.days)+' 天、院休 '+fmt(p.closed)+' 天、來客 '+fmt(p.visits)+' 人次、營收 '+money(p.revenue)+'）相比，營收差額 '+money(c.revenue-p.revenue)+'（'+signed(getpct(c.revenue,p.revenue),true)+'）；日均營收 '+money(c.avg)+'，上月同期 '+money(p.avg)+'（'+signed(getpct(c.avg,p.avg),true)+'）。兩段期間營業天數相同。'+(branch==='西門'?'西門院 11/20 營收包含鳥協會款 NT$400,000；扣除後為 NT$274,594，較 10 月同期 NT$317,141 減少 13.4%。':'')+'</p></article><article><strong>② 客源結構與導客活動</strong><p>活動參與 '+fmt(n)+' 筆，方案金額 '+money(amt)+'。分類統計：寵物 '+fmt(d.oct.pet.reduce((v,x)=>v+x.count,0))+' 筆、分類收益 '+money(d.oct.petTotal)+'；客源 '+fmt(d.oct.sources.reduce((v,x)=>v+x.count,0))+' 筆。'+safe(d.oct.dataNote||'')+'</p></article></div>';
+ return '<div class="insight"><article><strong>① 同期及上月經營表現</strong><ul><li>11/01–11/30 營業 '+fmt(c.days)+' 天、院休 '+fmt(c.closed)+' 天，總來客 '+fmt(c.visits)+' 人次、營收 '+money(c.revenue)+'。</li><li>與上月相同日期 10/01–10/30（營業 '+fmt(p.days)+' 天、院休 '+fmt(p.closed)+' 天、來客 '+fmt(p.visits)+' 人次、營收 '+money(p.revenue)+'）相比，營收差額 '+money(c.revenue-p.revenue)+'（'+signed(getpct(c.revenue,p.revenue),true)+'）；日均營收 '+money(c.avg)+'，上月同期 '+money(p.avg)+'（'+signed(getpct(c.avg,p.avg),true)+'）。兩段期間營業天數相同。</li>+(branch==='西門'?'西門院 11/20 營收包含鳥協會款 NT$400,000；扣除後為 NT$274,594，較 10 月同期 NT$317,141 減少 13.4%。':'')+'</li></ul></article><article><strong>② 客源結構與導客活動</strong><ul><li>活動參與 '+fmt(n)+' 筆，方案金額 '+money(amt)+'。</li><li>分類統計：寵物 '+fmt(d.oct.pet.reduce((v,x)=>v+x.count,0))+' 筆、分類收益 '+money(d.oct.petTotal)+'；客源 '+fmt(d.oct.sources.reduce((v,x)=>v+x.count,0))+' 筆。'+safe(d.oct.dataNote||'')+'</li></ul></article></div>';
 }
 
  const v=compareData(d),top=d.oct.pet.slice().sort((a,b)=>b.revenue-a.revenue)[0],total=d.oct.petTotal,source=d.oct.sources.slice().sort((a,b)=>b.count-a.count)[0];
@@ -384,7 +384,7 @@ if(selectedMonth==='11'){
  const yoy='，較 2025 年同期 '+signed(v.rev,true)+'（差額 '+money(v.c.revenue-v.p.revenue)+'）';
  const parts=[{title:'① 同期及上月經營表現',text:periodText()+' 營收 '+money(v.c.revenue)+'（'+fmt(v.c.days)+' 個營業日、院休 '+fmt(v.c.closed)+' 天）'+yoy+monthComparison+'。'},
  {title:'② 客源與寵物結構',text:'寵物收益以「'+(top?.name||'—')+'」為主，占分類收入 '+pct(total?top.revenue/total:0)+'；客源以「'+(source?.name||'—')+'」客戶數最多。'}];
- return '<div class="insight">'+parts.map(x=>'<article><strong>'+x.title+'</strong><p>'+x.text+'</p></article>').join('')+'</div>';
+ return '<div class="insight">'+parts.map(x=>'<article><strong>'+x.title+'</strong><ul>'+x.text.split('。').filter(Boolean).map(t=>'<li>'+t+'。</li>').join('')+'</ul></article>').join('')+'</div>';
 }
 
 const SCENE_IMAGES = {
@@ -528,5 +528,5 @@ function switchBranch(b){if(!DATA[b])return;branch=b;if(!DATA[b].months[selected
 <p>統計至12/22（NX四院結算統計核對定版，只計原檔對應項目）：西門 0筆／NT$0；中山 2筆／NT$1,340（舊客犬十合一1、貓三合一1）；中華 2筆／NT$1,340（舊客犬十合一1、貓三合一1）；大灣 11筆／NT$4,190（皮膚檢測8／NT$2,690，依J欄第三層篩選，參加5位飼主／5隻寵物；心絲蟲篩檢3／NT$1,500）；四院合計 15筆／NT$6,870。</p>
 <p><strong>另外列：</strong>中山結紮計劃 5筆／NT$27,500，不計入東寵／新舊客活動統計。</p>
 </section>
-<div style="max-width:1320px;margin:0 auto;padding:0 24px 40px;font:14px/1.8 sans-serif;color:#6d6056">更新至2026/12/22：來客為NX隻數統計（醫療），收入為每日派報醫療收入。12/15西門院休、中山營業；12/22西門、中山院休。營收以派報為主。西門2025年同期派報空白，保留至12/09舊金華數據。新舊客／寵物別已更新至12/22（本期中山25筆、西門49筆已新增至明細；西門派報12月累計179,735已含12/08之1,825，為12/7收入派報日期差，營收以派報為準；中山派報12月累計136,244；新客區域已依NX核對填入，西門12月分布北6／安南8／東1／永康2／中西1／其他3／未提供2）；活動參與已更新至12/22（中山8筆 NT$32,590；西門4筆 NT$5,924）。最高營收月份（業績檔逐月醫療收入加總）：中山2026/09 NT$190,025（完整月）；西門2026/11 NT$674,594（完整月，含鳥協會款NT$400,000，扣除後NT$274,594）。</div></body>
+</body>
 </html>
