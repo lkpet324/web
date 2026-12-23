@@ -344,6 +344,8 @@ function renderRevenue(d){
  const rows=d.year26.filter(a=>Number(a.period.split('/')[0])!==10 && Number(a.period.split('/')[0])!==12).map(a=>{const b=d.year25.find(x=>monthLabel(x.period)===monthLabel(a.period));return tr([safe(a.period),money(a.revenue),money(b?.revenue),signed(getpct(a.revenue,b?.revenue),true),fmt(a.days)+' / '+fmt(b?.days),fmt(a.closed)+' / '+fmt(b?.closed)]);});
  return '<div class="card"><h3>歷史完整月份｜同期營收比較</h3>'+table(['期間','2026 營收','2025 營收','同比','營業天數 2026 / 2025','院休天數 2026 / 2025'],rows)+'</div>'+buildMixedChart(d.year26.filter(a=>Number(a.period.slice(0,2))!==10 && Number(a.period.slice(0,2))!==11 && Number(a.period.slice(0,2))!==12),d.year25.filter(a=>Number(a.period.slice(0,2))!==10 && Number(a.period.slice(0,2))!==11));
 }
+function sourceDetail(d){const t=d.oct.sources.reduce((v,x)=>v+Number(x.revenue||0),0);return d.oct.sources.map(x=>safe(x.name)+' '+fmt(x.count)+' 位、貢獻收益 '+money(x.revenue)+'（'+pct(t?x.revenue/t:0)+'）').join('；');}
+function petTop2Detail(d){const total=d.oct.pet.reduce((v,x)=>v+Number(x.count||0),0);return d.oct.pet.slice().sort((a,b)=>Number(b.count||0)-Number(a.count||0)).slice(0,2).map(x=>safe(x.name)+' '+fmt(x.count)+' 隻（'+pct(total?x.count/total:0)+'）、收益 '+money(x.revenue)).join('；');}
 function renderStructure(d){
 
  const a=d.oct;
@@ -352,14 +354,14 @@ function renderStructure(d){
  const clientCount=a.sources.reduce((s,r)=>s+Number(r.count||0),0);
  const petRows=a.pet.map(x=>tr([safe(x.name),fmt(x.count),pct(petCount?x.count/petCount:0),money(x.revenue),pct(petRevenue?x.revenue/petRevenue:0)]));
  petRows.push(tr(['合計',fmt(petCount),'100.0%',money(petRevenue),'100.0%'],'total'));
- const sourceRows=a.sources.map(x=>tr([safe(x.name),fmt(x.count),pct(clientCount?x.count/clientCount:0)]));
- sourceRows.push(tr(['合計',fmt(clientCount),'100.0%'],'total'));
+ const clientRevenue=a.sources.reduce((s,r)=>s+Number(r.revenue||0),0); const sourceRows=a.sources.map(x=>tr([safe(x.name),fmt(x.count),pct(clientCount?x.count/clientCount:0),money(x.revenue),pct(clientRevenue?x.revenue/clientRevenue:0)]));
+ sourceRows.push(tr(['合計',fmt(clientCount),'100.0%',money(clientRevenue),'100.0%'],'total'));
  return sectionScene('structure')+'<div class="split">'
  +'<div class="card"><div class="block-head"><div><h3 style="margin:0;font-size:18px;font-family:Noto Serif TC,Georgia,serif">寵物數及收益</h3><div class="block-sub">'+selectedMonth+' 月'+'全月'+'（依原表統計）</div></div></div>'
  +table(['寵物別','數量','數量占比','收益','收益占比'],petRows)
  +'<div class="pie-grid">'+pieCard('寵物數量占比',a.pet,'count','隻')+pieCard('寵物收益占比',a.pet,'revenue')+'</div></div>'
  +'<div class="card"><div class="block-head"><div><h3 style="margin:0;font-size:18px;font-family:Noto Serif TC,Georgia,serif">客戶來源別</h3><div class="block-sub">'+selectedMonth+' 月'+'全月'+'（依原表統計）</div></div></div>'
- +(selectedMonth==='11'&&a.dataNote?'<p class="small">'+safe(a.dataNote)+'</p>':'')+table(['來源別','客戶數','客戶占比'],sourceRows)
+ +(selectedMonth==='11'&&a.dataNote?'<p class="small">'+safe(a.dataNote)+'</p>':'')+table(['來源別','客戶數','客戶占比','貢獻收益','收益占比'],sourceRows)
  +'<div class="pie-grid" style="grid-template-columns:1fr">'+pieCard('客戶數量占比',a.sources,'count','位')+'</div></div></div>';
 }
 function renderEvents(d){const events=d.oct.events; const groups=[...new Set(events.map(x=>x.category))]; return sectionScene('events')+((selectedMonth==='11'||selectedMonth==='12')&&!events.some(x=>x.count)?'<div class="card"><h3>活動參與統計</h3><p>'+(selectedMonth==='12'?'截至 12/22':'全月')+'，活動參與 0 筆，活動方案金額 NT$ 0。</p></div>':'<div class="event-grid">'+groups.map(g=>{const list=events.filter(x=>x.category===g), sum=list.reduce((a,x)=>a+Number(x.amount||0),0), count=list.reduce((a,x)=>a+Number(x.count||0),0); const rows=list.map(x=>tr([safe(x.name),fmt(x.count),money(x.price),money(x.amount)])); rows.push(tr(['小計',fmt(count),'—',money(sum)],'total')); return '<div class="event-card"><h4>'+g+'</h4>'+table(['活動方案','參與筆數','單價','活動小計'],rows)+'</div>';}).join('')+'</div>');}
@@ -367,12 +369,12 @@ function renderConclusions(d){if(selectedMonth==='12'){
  const c=d.year26.find(x=>x.period.startsWith('12/')),p=d.decPrior;
  const count=d.oct.events.reduce((v,e)=>v+Number(e.count||0),0),amount=d.oct.events.reduce((v,e)=>v+Number(e.amount||0),0);
  const diff=c.revenue-p.revenue,r=getpct(c.revenue,p.revenue),avgChange=getpct(c.avg,p.avg);
- return '<div class="insight"><article><strong>① 同期及上月經營表現</strong><ul><li>12/01–12/22 營業 '+fmt(c.days)+' 天、院休 '+fmt(c.closed)+' 天，總來客 '+fmt(c.visits)+' 人次、營收 '+money(c.revenue)+'。</li><li>相較 11/01–11/22（營業 '+fmt(p.days)+' 天、院休 '+fmt(p.closed)+' 天、來客 '+fmt(p.visits)+' 人次、營收 '+money(p.revenue)+'），差額 '+money(diff)+'（'+signed(r,true)+'）。</li><li>本期日均 '+money(c.avg)+'，上月同期 '+money(p.avg)+'（'+signed(avgChange,true)+'）。</li><li>12 月仍屬部分月份。依目前日均營收與全月預估 21 個營業日推算，預估全月營收約 '+money(c.avg*21)+'（假設營業 19–23 天，約 '+money(c.avg*19)+'～'+money(c.avg*23)+'），實際仍須視後續營運調整。</li></ul></article><article><strong>② 客源結構與導客活動</strong><ul><li>活動參與 '+fmt(count)+' 筆，方案金額 '+money(amount)+'。</li><li>寵物分類 '+fmt(d.oct.pet.reduce((v,x)=>v+Number(x.count||0),0))+' 筆、分類收益 '+money(d.oct.petTotal)+'；客戶來源分類 '+fmt(d.oct.sources.reduce((v,x)=>v+Number(x.count||0),0))+' 筆。分類收益與每日營收各依其欄位統計，不另行加總。</li></ul></article></div>';
+ return '<div class="insight"><article><strong>① 同期及上月經營表現</strong><ul><li>12/01–12/22 營業 '+fmt(c.days)+' 天、院休 '+fmt(c.closed)+' 天，總來客 '+fmt(c.visits)+' 人次、營收 '+money(c.revenue)+'。</li><li>相較 11/01–11/22（營業 '+fmt(p.days)+' 天、院休 '+fmt(p.closed)+' 天、來客 '+fmt(p.visits)+' 人次、營收 '+money(p.revenue)+'），差額 '+money(diff)+'（'+signed(r,true)+'）。</li><li>本期日均 '+money(c.avg)+'，上月同期 '+money(p.avg)+'（'+signed(avgChange,true)+'）。</li><li>12 月仍屬部分月份。依目前日均營收與全月預估 21 個營業日推算，預估全月營收約 '+money(c.avg*21)+'（假設營業 19–23 天，約 '+money(c.avg*19)+'～'+money(c.avg*23)+'），實際仍須視後續營運調整。</li></ul></article><article><strong>② 客源結構與導客活動</strong><ul><li>活動參與 '+fmt(count)+' 筆，方案金額 '+money(amount)+'。</li><li>寵物分類數量最多兩類：'+petTop2Detail(d)+'；分類收益 '+money(d.oct.petTotal)+'。</li><li>客源結構：'+sourceDetail(d)+'。分類收益與每日營收各依其欄位統計，不另行加總。</li></ul></article></div>';
 }
 if(selectedMonth==='11'){
  const c=d.year26.find(x=>x.period.startsWith('11/')),p=octoberFirstFour();
  const n=d.oct.events.reduce((v,e)=>v+Number(e.count||0),0),amt=d.oct.events.reduce((v,e)=>v+Number(e.amount||0),0);
- return '<div class="insight"><article><strong>① 同期及上月經營表現</strong><ul><li>11/01–11/30 營業 '+fmt(c.days)+' 天、院休 '+fmt(c.closed)+' 天，總來客 '+fmt(c.visits)+' 人次、營收 '+money(c.revenue)+'。</li><li>與上月相同日期 10/01–10/30（營業 '+fmt(p.days)+' 天、院休 '+fmt(p.closed)+' 天、來客 '+fmt(p.visits)+' 人次、營收 '+money(p.revenue)+'）相比，營收差額 '+money(c.revenue-p.revenue)+'（'+signed(getpct(c.revenue,p.revenue),true)+'）；日均營收 '+money(c.avg)+'，上月同期 '+money(p.avg)+'（'+signed(getpct(c.avg,p.avg),true)+'）。兩段期間營業天數相同。'+(branch==='西門'?'西門院 11/20 營收包含鳥協會款 NT$400,000；扣除後為 NT$274,594，較 10 月同期 NT$317,141 減少 13.4%。':'')+'</li></ul></article><article><strong>② 客源結構與導客活動</strong><ul><li>活動參與 '+fmt(n)+' 筆，方案金額 '+money(amt)+'。</li><li>分類統計：寵物 '+fmt(d.oct.pet.reduce((v,x)=>v+x.count,0))+' 筆、分類收益 '+money(d.oct.petTotal)+'；客源 '+fmt(d.oct.sources.reduce((v,x)=>v+x.count,0))+' 筆。'+safe(d.oct.dataNote||'')+'</li></ul></article></div>';
+ return '<div class="insight"><article><strong>① 同期及上月經營表現</strong><ul><li>11/01–11/30 營業 '+fmt(c.days)+' 天、院休 '+fmt(c.closed)+' 天，總來客 '+fmt(c.visits)+' 人次、營收 '+money(c.revenue)+'。</li><li>與上月相同日期 10/01–10/30（營業 '+fmt(p.days)+' 天、院休 '+fmt(p.closed)+' 天、來客 '+fmt(p.visits)+' 人次、營收 '+money(p.revenue)+'）相比，營收差額 '+money(c.revenue-p.revenue)+'（'+signed(getpct(c.revenue,p.revenue),true)+'）；日均營收 '+money(c.avg)+'，上月同期 '+money(p.avg)+'（'+signed(getpct(c.avg,p.avg),true)+'）。兩段期間營業天數相同。'+(branch==='西門'?'西門院 11/20 營收包含鳥協會款 NT$400,000；扣除後為 NT$274,594，較 10 月同期 NT$317,141 減少 13.4%。':'')+'</li></ul></article><article><strong>② 客源結構與導客活動</strong><ul><li>活動參與 '+fmt(n)+' 筆，方案金額 '+money(amt)+'。</li><li>寵物分類數量最多兩類：'+petTop2Detail(d)+'；分類收益 '+money(d.oct.petTotal)+'。</li><li>客源結構：'+sourceDetail(d)+'。'+safe(d.oct.dataNote||'')+'</li></ul></article></div>';
 }
 
  const v=compareData(d),top=d.oct.pet.slice().sort((a,b)=>b.revenue-a.revenue)[0],total=d.oct.petTotal,source=d.oct.sources.slice().sort((a,b)=>b.count-a.count)[0];
@@ -382,7 +384,7 @@ if(selectedMonth==='11'){
  monthComparison='；較上月（'+(currentMonth-1)+' 月，'+fmt(prev.days)+' 個營業日）營收 '+signed(change,true)+'，差額 '+money(v.c.revenue-prev.revenue)+'；日均營收 '+signed(avgChange,true)+'（本月 '+money(v.c.avg)+'／上月 '+money(prev.avg)+'）';}
  const yoy='，較 2025 年同期 '+signed(v.rev,true)+'（差額 '+money(v.c.revenue-v.p.revenue)+'）';
  const parts=[{title:'① 同期及上月經營表現',text:periodText()+' 營收 '+money(v.c.revenue)+'（'+fmt(v.c.days)+' 個營業日、院休 '+fmt(v.c.closed)+' 天）'+yoy+monthComparison+'。'},
- {title:'② 客源與寵物結構',text:'寵物收益以「'+(top?.name||'—')+'」為主，占分類收入 '+pct(total?top.revenue/total:0)+'；客源以「'+(source?.name||'—')+'」客戶數最多。'}];
+ {title:'② 客源與寵物結構',text:'寵物分類數量最多兩類：'+petTop2Detail(d)+'。客源結構：'+sourceDetail(d)+'。'}];
  return '<div class="insight">'+parts.map(x=>'<article><strong>'+x.title+'</strong><ul>'+x.text.split('。').filter(Boolean).map(t=>'<li>'+t+'。</li>').join('')+'</ul></article>').join('')+'</div>';
 }
 
