@@ -373,7 +373,7 @@ function renderConclusions(d){if(selectedMonth==='12'){
 if(selectedMonth==='11'){
  const c=d.year26.find(x=>x.period.startsWith('11/')),p=octoberFirstFour();
  const n=d.oct.events.reduce((v,e)=>v+Number(e.count||0),0),amt=d.oct.events.reduce((v,e)=>v+Number(e.amount||0),0);
- return '<div class="insight"><article><strong>① 同期及上月經營表現</strong><ul><li>11/01–11/30 營業 '+fmt(c.days)+' 天、院休 '+fmt(c.closed)+' 天，總來客 '+fmt(c.visits)+' 人次、營收 '+money(c.revenue)+'。</li><li>與上月相同日期 10/01–10/30（營業 '+fmt(p.days)+' 天、院休 '+fmt(p.closed)+' 天、來客 '+fmt(p.visits)+' 人次、營收 '+money(p.revenue)+'）相比，營收差額 '+money(c.revenue-p.revenue)+'（'+signed(getpct(c.revenue,p.revenue),true)+'）；日均營收 '+money(c.avg)+'，上月同期 '+money(p.avg)+'（'+signed(getpct(c.avg,p.avg),true)+'）。兩段期間營業天數相同。</li>+(branch==='西門'?'西門院 11/20 營收包含鳥協會款 NT$400,000；扣除後為 NT$274,594，較 10 月同期 NT$317,141 減少 13.4%。':'')+'</li></ul></article><article><strong>② 客源結構與導客活動</strong><ul><li>活動參與 '+fmt(n)+' 筆，方案金額 '+money(amt)+'。</li><li>分類統計：寵物 '+fmt(d.oct.pet.reduce((v,x)=>v+x.count,0))+' 筆、分類收益 '+money(d.oct.petTotal)+'；客源 '+fmt(d.oct.sources.reduce((v,x)=>v+x.count,0))+' 筆。'+safe(d.oct.dataNote||'')+'</li></ul></article></div>';
+ return '<div class="insight"><article><strong>① 同期及上月經營表現</strong><ul><li>11/01–11/30 營業 '+fmt(c.days)+' 天、院休 '+fmt(c.closed)+' 天，總來客 '+fmt(c.visits)+' 人次、營收 '+money(c.revenue)+'。</li><li>與上月相同日期 10/01–10/30（營業 '+fmt(p.days)+' 天、院休 '+fmt(p.closed)+' 天、來客 '+fmt(p.visits)+' 人次、營收 '+money(p.revenue)+'）相比，營收差額 '+money(c.revenue-p.revenue)+'（'+signed(getpct(c.revenue,p.revenue),true)+'）；日均營收 '+money(c.avg)+'，上月同期 '+money(p.avg)+'（'+signed(getpct(c.avg,p.avg),true)+'）。兩段期間營業天數相同。'+(branch==='西門'?'西門院 11/20 營收包含鳥協會款 NT$400,000；扣除後為 NT$274,594，較 10 月同期 NT$317,141 減少 13.4%。':'')+'</li></ul></article><article><strong>② 客源結構與導客活動</strong><ul><li>活動參與 '+fmt(n)+' 筆，方案金額 '+money(amt)+'。</li><li>分類統計：寵物 '+fmt(d.oct.pet.reduce((v,x)=>v+x.count,0))+' 筆、分類收益 '+money(d.oct.petTotal)+'；客源 '+fmt(d.oct.sources.reduce((v,x)=>v+x.count,0))+' 筆。'+safe(d.oct.dataNote||'')+'</li></ul></article></div>';
 }
 
  const v=compareData(d),top=d.oct.pet.slice().sort((a,b)=>b.revenue-a.revenue)[0],total=d.oct.petTotal,source=d.oct.sources.slice().sort((a,b)=>b.count-a.count)[0];
@@ -523,10 +523,5 @@ function switchBranch(b){if(!DATA[b])return;branch=b;if(!DATA[b].months[selected
 })();
 
 </script>
-<section id="dongchong-activity" style="max-width:1320px;margin:0 auto;padding:24px;font:15px/1.8 sans-serif;color:#333">
-<h2>東寵／新舊客活動（12月）</h2>
-<p>統計至12/22（NX四院結算統計核對定版，只計原檔對應項目）：西門 0筆／NT$0；中山 2筆／NT$1,340（舊客犬十合一1、貓三合一1）；中華 2筆／NT$1,340（舊客犬十合一1、貓三合一1）；大灣 11筆／NT$4,190（皮膚檢測8／NT$2,690，依J欄第三層篩選，參加5位飼主／5隻寵物；心絲蟲篩檢3／NT$1,500）；四院合計 15筆／NT$6,870。</p>
-<p><strong>另外列：</strong>中山結紮計劃 5筆／NT$27,500，不計入東寵／新舊客活動統計。</p>
-</section>
 </body>
 </html>
