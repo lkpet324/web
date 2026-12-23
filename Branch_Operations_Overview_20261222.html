@@ -443,13 +443,6 @@ function switchBranch(b){if(!DATA[b])return;branch=b;if(!DATA[b].months[selected
     tag.innerHTML=pinIcon+((typeof reportMode!=='undefined'&&reportMode==='overview')?'中山院（深綠）・西門院（酒紅）':(branch==='中山'?'中山院':'西門院'));
     heroMain.prepend(tag);
   }
-  // pending banner after hero (December data)
-  const hero=main.querySelector('.hero');
-  if(hero&&!main.querySelector('.pending-banner')){
-    const b=document.createElement('div');b.className='pending-banner';b.setAttribute('role','note');
-    b.innerHTML=infoIcon+'<div><b>備註</b>　12/15 西門院休、中山營業；12/22 西門、中山院休。營收以派報為主，西門12月累計以派報131,336為準。</div>';
-    hero.after(b);
-  }
   // revenue comparison bar: current value in bar, previous value at right, gap below
   const PEAK={'中山':{label:'2026/09',value:190025,note:'完整月（09/01–09/30）'},'西門':{label:'2026/11',value:674594,note:'完整月（11/01–11/30），含 11/20 鳥協會款 NT$400,000；扣除後為 NT$274,594'}};
   function revCompare(cur,prev,prevLabel){
@@ -496,7 +489,7 @@ function switchBranch(b){if(!DATA[b])return;branch=b;if(!DATA[b].months[selected
       +bar('去年同期 12/01–12/22',v.yoy,'prev')
       +bar('最高 '+v.peak.label,v.peak.value,'peak')
       +'<div class="rev-gap">差距（目前－上月同期）：'+gap('上月同期',v.prev)+'；差距（目前－去年同期）：'+gap('去年同期',v.yoy)+'</div>'
-      +'<div class="rev-peak-note">最高來客月份：'+v.peak.label+'，'+v.peak.note+'。來源：業績檔各院逐月來客；目前為 12/01–12/22 累計，未滿月與完整月比較僅供參考。12/15 西門院休、中山營業；12/22 西門、中山院休。</div>';
+      +'<div class="rev-peak-note">最高來客月份：'+v.peak.label+'，'+v.peak.note+'。來源：業績檔各院逐月來客；目前為 12/01–12/22 累計，未滿月與完整月比較僅供參考。</div>';
     sec1.appendChild(el);
   }
   // pie legend mini bars from % text
