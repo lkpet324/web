@@ -216,7 +216,7 @@ body[data-mode="month"]:not([data-month="12"]) #lineBranches::after{content:"無
 .calendar-top-wrap .cal-panel{margin:0 0 18px}</style></head><body>
 <div class="wrap calendar-top-wrap"><section class="calendar-entry" aria-label="社群排程行事曆入口">
 <div class="calendar-entry-icon"><svg viewBox="0 0 24 24" role="img" aria-label="社群排程行事曆"><rect x="1" y="1" width="22" height="22" rx="6" fill="#7a1f2b"/><rect x="5" y="6" width="14" height="13" rx="2" fill="#fff"/><path d="M5 10h14M8.5 4v4M15.5 4v4" stroke="#7a1f2b" stroke-width="1.8" stroke-linecap="round"/><circle cx="9" cy="14" r="1.3" fill="#1877F2"/><circle cx="12" cy="14" r="1.3" fill="#d62976"/><circle cx="15" cy="14" r="1.3" fill="#111"/></svg></div>
-<div class="calendar-entry-main"><h2>社群排程行事曆</h2><p>獨立查看每日 Facebook／Instagram／Threads 排程，可切換月份、篩選社群，點選日期看當日時間與狀態。</p><div class="calendar-entry-stats"><span>共 <b>28</b> 篇</span><span>已發布 <b>13</b> 篇</span><span>已核准 <b>11</b> 篇</span><span>待核准 <b>4</b> 篇</span><span>2026/12/16–2027/01/03</span></div></div>
+<div class="calendar-entry-main"><h2>社群排程行事曆</h2><p>獨立查看每日 Facebook／Instagram／Threads 排程，可切換月份、篩選社群，點選日期看當日時間與狀態。</p><div class="calendar-entry-stats"><span>共 <b>33</b> 篇</span><span>已發布 <b>17</b> 篇</span><span>已核准 <b>12</b> 篇</span><span>待核准 <b>4</b> 篇</span><span>2026/12/16–2027/01/03</span></div></div>
 <button type="button" class="calendar-entry-btn" id="calendarEntryBtn" aria-expanded="false" aria-controls="socialCalendar" onclick="toggleCalendar()">點選展開行事曆 ↓</button>
 </section><section class="panel cal-panel" id="socialCalendar" aria-label="社群排程互動行事曆" hidden>
   <div class="cal-head">
@@ -591,7 +591,9 @@ setMode("year");
     {date:'2026-12-23',time:'12:30',platform:'instagram',title:'巧克力中毒圖卡',category:'衛教',status:'approved'},
     {date:'2026-12-23',time:'14:00',platform:'facebook',title:'睡成邊境牧羊犬的貓',category:'時事',status:'approved'},
     {date:'2026-12-23',time:'17:45',platform:'threads',title:'巧克力中毒短衛教',category:'衛教',status:'approved'},
+    {date:'2026-12-24',time:'12:30',platform:'instagram',title:'聖誕快樂祝賀（動態版）',category:'節日祝賀',status:'approved'},
     {date:'2026-12-24',time:'14:00',platform:'facebook',title:'新客限定',category:'醫療活動',status:'approved'},
+    {date:'2026-12-25',time:'14:00',platform:'facebook',title:'聖誕快樂祝賀（動態版）',category:'節日祝賀',status:'approved'},
     {date:'2026-12-26',time:'15:00',platform:'facebook',title:'全能狗S會員回饋',category:'百貨活動',status:'approved'},
     {date:'2026-12-28',time:'13:15',platform:'threads',title:'在公園喊一聲，會有幾隻回頭？（犬貓命名）',category:'時事',status:'approved'},
     {date:'2026-12-28',time:'14:00',platform:'facebook',title:'感謝舊客・熟齡守護',category:'醫療活動',status:'approved'},
@@ -603,7 +605,7 @@ setMode("year");
     {date:'2027-01-01',time:'14:00',platform:'facebook',title:'新年健康守護清單',category:'衛教',status:'pending'},
     {date:'2027-01-02',time:'15:00',platform:'facebook',title:'冬天活動量與關節觀察',category:'衛教／日常',status:'pending'}
   ];
-  const DAY_NOTES={'2026-12-20':'週日休息，無排程。','2026-12-25':'12/25 目前空白，待確認休息或補排時事。','2026-12-27':'週日休息，無排程。','2027-01-03':'週日休息，無排程。'};
+  const DAY_NOTES={'2026-12-20':'週日休息，無排程。','2026-12-25':'週五休假，FB 已預排聖誕祝賀，不用授權卡。','2026-12-27':'週日休息，無排程。','2027-01-03':'週日休息，無排程。'};
   const PLATFORMS={
     all:{label:'全部',icon:'<svg viewBox="0 0 24 24" role="img" aria-label="全部社群"><rect x="1" y="1" width="22" height="22" rx="6" fill="#7a1f2b"/><path d="M6 7h12M6 12h12M6 17h12" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>'},
     facebook:{label:'Facebook',icon:'<svg viewBox="0 0 24 24" role="img" aria-label="Facebook"><circle cx="12" cy="12" r="11" fill="#1877F2"/><path d="M15.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.6-.1-1.4-.2-2.2-.2-2.2 0-3.7 1.3-3.7 3.8V11H10v3h2.5v7h3z" fill="#fff"/></svg>'},
@@ -613,7 +615,7 @@ setMode("year");
   const STATUS={published:'已發布',approved:'已核准',pending:'待核准'};
   const clock='<svg viewBox="0 0 24 24" role="img" aria-label="時間"><circle cx="12" cy="12" r="9" fill="none" stroke="#7a1f2b" stroke-width="2"/><path d="M12 7v5l3.5 2" fill="none" stroke="#7a1f2b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   let filter='all';
-  let viewYear=2026, viewMonth=11, selected='2026-12-22';
+  let viewYear=2026, viewMonth=11, selected='2026-12-23';
   const pad=n=>String(n).padStart(2,'0');
   const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
