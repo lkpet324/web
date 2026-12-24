@@ -169,6 +169,8 @@ body[data-mode="month"]:not([data-month="12"]) #lineBranches::after{content:"該
 .cal-status.published{color:#17663a;background:#eaf7ef;border-color:#a9d8ba}
 .cal-status.approved{color:#7a1f2b;background:#fdf3ee;border-color:#d8a7ae}
 .cal-status.pending{color:#8a5a00;background:#fff6d8;border-color:#e8cf7a}
+.cal-status.booked{color:#0b6b35;background:#e6f7ec;border-color:#7fd3a3}
+.cal-status.cancelled{color:#666;background:#f1f1f1;border-color:#bbb;text-decoration:line-through}
 .cal-link{display:inline-block;margin-top:8px;color:#7a1f2b;font-weight:800;text-decoration:none}
 .cal-link:hover{text-decoration:underline}
 .cal-note{margin-top:12px;background:#fff8e6;border:1px solid #ead9a8;border-radius:12px;padding:12px 14px;color:#6f5b2d;line-height:1.6}
@@ -232,7 +234,7 @@ body[data-mode="month"]:not([data-month="12"]) #lineBranches::after{content:"該
 </style></head><body>
 <div class="wrap calendar-top-wrap"><section class="calendar-entry" aria-label="社群排程行事曆入口">
 <div class="calendar-entry-icon"><svg viewBox="0 0 24 24" role="img" aria-label="社群排程行事曆"><rect x="1" y="1" width="22" height="22" rx="6" fill="#7a1f2b"/><rect x="5" y="6" width="14" height="13" rx="2" fill="#fff"/><path d="M5 10h14M8.5 4v4M15.5 4v4" stroke="#7a1f2b" stroke-width="1.8" stroke-linecap="round"/><circle cx="9" cy="14" r="1.3" fill="#1877F2"/><circle cx="12" cy="14" r="1.3" fill="#d62976"/><circle cx="15" cy="14" r="1.3" fill="#111"/></svg></div>
-<div class="calendar-entry-main"><h2>社群排程行事曆</h2><p>獨立查看每日 Facebook／Instagram／Threads／LINE 推播排程，可切換月份、篩選社群，點選日期看當日時間與狀態。</p><div class="calendar-entry-stats"><span>共 <b>39</b> 項</span><span>已發布 <b>21</b> 項</span><span>已核准 <b>18</b> 項</span><span>待核准 <b>0</b> 項</span><span>含 LINE 推播 <b>5</b> 則（已核准，預約狀態待確認）</span><span>2026/12/16–2027/01/03</span></div></div>
+<div class="calendar-entry-main"><h2>社群排程行事曆</h2><p>獨立查看每日 Facebook／Instagram／Threads／LINE 推播排程，可切換月份、篩選社群，點選日期看當日時間與狀態。</p><div class="calendar-entry-stats"><span>共 <b>39</b> 項</span><span>已發布 <b>21</b> 項</span><span>已核准 <b>13</b> 項</span><span>已預約 <b>4</b> 項</span><span>已取消 <b>1</b> 項</span><span>待核准 <b>0</b> 項</span><span>含 LINE 推播 <b>5</b> 則（4 已預約、1 已取消）</span><span>2026/12/16–2027/01/03</span></div></div>
 <button type="button" class="calendar-entry-btn" id="calendarEntryBtn" aria-expanded="false" aria-controls="socialCalendar" onclick="toggleCalendar()">點選展開行事曆 ↓</button>
 </section><section class="panel cal-panel" id="socialCalendar" aria-label="社群排程互動行事曆" hidden>
   <div class="cal-head">
@@ -616,7 +618,7 @@ setMode("year");
 
 <script>
 (function(){
-  // 每日更新時同步維護此清單；status: published=已發布, approved=已核准, pending=待核准。
+  // 每日更新時同步維護此清單；status: published=已發布, approved=已核准, booked=已預約, cancelled=已取消, pending=待核准。
   const SCHEDULE_POSTS=[
     {date:'2026-12-16',time:'14:00',platform:'facebook',title:'呼吸道衛教三合一',category:'衛教',status:'published',url:'https://facebook.com/100063743842725/posts/pfbid033cpFZ3ufk9xn8rmYbkChVEfeatpwqoyBDKT11Yo2x9q7dnYAXzCftb7Q7vjjEv4Sl/'},
     {date:'2026-12-17',time:'12:30',platform:'instagram',title:'呼吸道衛教圖卡',category:'衛教',status:'published',url:'https://www.instagram.com/p/DhCZdA_jswU/'},
@@ -651,11 +653,11 @@ setMode("year");
     {date:'2026-12-31',time:'12:30',platform:'instagram',title:'冬天喝水量與排尿觀察圖卡',category:'衛教',status:'approved'},
     {date:'2026-12-31',time:'14:00',platform:'facebook',title:'台灣毛孩菜市場名 TOP 10，撞名率最高的竟然是他',category:'時事',status:'approved'},
     {date:'2027-01-01',time:'14:00',platform:'facebook',title:'新年健康守護清單',category:'衛教',status:'approved'},
-    {date:'2026-12-24',time:'19:30',platform:'line',title:'LINE推播（各院所 西門/中山/中華/大灣）舊客健檢疫苗活動至12/31',category:'醫療活動',status:'approved'},
-    {date:'2026-12-28',time:'19:30',platform:'line',title:'LINE推播（慈愛官方）冬天喝水衛教＋全方位健檢再升級至1/15',category:'衛教／醫療活動',status:'approved'},
-    {date:'2026-12-29',time:'19:30',platform:'line',title:'LINE推播（北/中/南總院）歲末指定專區活動至12/31',category:'百貨活動',status:'approved'},
-    {date:'2026-12-30',time:'19:30',platform:'line',title:'LINE推播（其他院所）心絲蟲預防活動至2027/1/31',category:'醫療活動',status:'approved'},
-    {date:'2026-12-31',time:'19:30',platform:'line',title:'LINE推播（慈愛官方）新年健康守護＋健檢至1/15',category:'衛教／醫療活動',status:'approved'},
+    {date:'2026-12-24',time:'19:30',platform:'line',title:'LINE推播（各院所 西門/中山/中華/大灣）舊客健檢疫苗活動至12/31',category:'醫療活動',status:'booked'},
+    {date:'2026-12-28',time:'19:30',platform:'line',title:'LINE推播（慈愛官方）冬天喝水衛教＋全方位健檢再升級至1/15',category:'衛教／醫療活動',status:'cancelled'},
+    {date:'2026-12-29',time:'19:30',platform:'line',title:'LINE推播（北/中/南總院）歲末指定專區活動至12/31',category:'百貨活動',status:'booked'},
+    {date:'2026-12-30',time:'19:30',platform:'line',title:'LINE推播（其他院所）心絲蟲預防活動至2027/1/31',category:'醫療活動',status:'booked'},
+    {date:'2026-12-31',time:'19:30',platform:'line',title:'LINE推播（慈愛官方）新年健康守護＋健檢至1/15',category:'衛教／醫療活動',status:'booked'},
     {date:'2027-01-02',time:'15:00',platform:'facebook',title:'口腔觀察「他嘴巴有味道，不一定只是口臭」',category:'衛教',status:'approved'}
   ];
   const DAY_NOTES={'2026-12-20':'週日休息，無排程。','2026-12-25':'週五休假，FB 已預排聖誕祝賀，不用授權卡。','2026-12-27':'週日休息，無排程。','2027-01-03':'週日休息，無排程。'};
@@ -666,7 +668,7 @@ setMode("year");
     threads:{label:'Threads',icon:'<svg viewBox="0 0 24 24" role="img" aria-label="Threads"><rect x="1" y="1" width="22" height="22" rx="6" fill="#000"/><text x="12" y="17.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#fff">@</text></svg>'},
     line:{label:'LINE',icon:'<svg viewBox="0 0 24 24" role="img" aria-label="LINE"><rect x="1" y="1" width="22" height="22" rx="6" fill="#06C755"/><path d="M12 5.2c-3.9 0-7 2.5-7 5.6 0 2.8 2.4 5.1 5.7 5.5.2 0 .5.1.6.3.1.2 0 .4 0 .6l-.2 1.2c0 .2-.1.6.5.3.6-.3 3.1-1.9 4.3-3.2.8-.9 1.1-1.8 1.1-3 0-3.1-3.1-5.6-7-5.6z" fill="#fff"/><text x="12" y="12.6" text-anchor="middle" font-family="Arial,sans-serif" font-size="4.6" font-weight="900" fill="#06C755">LINE</text></svg>'}
   };
-  const STATUS={published:'已發布',approved:'已核准',pending:'待核准'};
+  const STATUS={published:'已發布',approved:'已核准',booked:'已預約',cancelled:'已取消',pending:'待核准'};
   const clock='<svg viewBox="0 0 24 24" role="img" aria-label="時間"><circle cx="12" cy="12" r="9" fill="none" stroke="#7a1f2b" stroke-width="2"/><path d="M12 7v5l3.5 2" fill="none" stroke="#7a1f2b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   let filter='all';
   let viewYear=2026, viewMonth=11, selected='2026-12-24';
@@ -674,7 +676,7 @@ setMode("year");
   const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const postsOn=date=>SCHEDULE_POSTS.filter(p=>p.date===date&&(filter==='all'||p.platform===filter)).sort((a,b)=>a.time.localeCompare(b.time));
-  const counts=posts=>({total:posts.length,published:posts.filter(p=>p.status==='published').length,approved:posts.filter(p=>p.status==='approved').length,pending:posts.filter(p=>p.status==='pending').length});
+  const counts=posts=>({total:posts.length,published:posts.filter(p=>p.status==='published').length,approved:posts.filter(p=>p.status==='approved').length,booked:posts.filter(p=>p.status==='booked').length,cancelled:posts.filter(p=>p.status==='cancelled').length,pending:posts.filter(p=>p.status==='pending').length});
 
   function renderFilters(){
     document.getElementById('calFilters').innerHTML=Object.keys(PLATFORMS).map(k=>
@@ -695,8 +697,10 @@ setMode("year");
       const lines=[];
       if(c.published)lines.push('<span>已發布 <b>'+c.published+'</b> 項</span>');
       if(c.approved)lines.push('<span class="cal-approved-line">已核准 <b>'+c.approved+'</b> 項</span>');
+      if(c.booked)lines.push('<span>已預約 <b>'+c.booked+'</b> 項</span>');
+      if(c.cancelled)lines.push('<span>已取消 <b>'+c.cancelled+'</b> 項</span>');
       if(c.pending)lines.push('<span>待核准 <b>'+c.pending+'</b> 項</span>');
-      html+='<button type="button" class="cal-day'+(d.getMonth()!==viewMonth?' other':'')+(date===today?' today':'')+(date===selected?' selected':'')+'" data-date="'+date+'" aria-label="'+date+'，共 '+c.total+' 項，已發布 '+c.published+' 項，已核准 '+c.approved+' 項，待核准 '+c.pending+' 項">'
+      html+='<button type="button" class="cal-day'+(d.getMonth()!==viewMonth?' other':'')+(date===today?' today':'')+(date===selected?' selected':'')+'" data-date="'+date+'" aria-label="'+date+'，共 '+c.total+' 項，已發布 '+c.published+' 項，已核准 '+c.approved+' 項，已預約 '+c.booked+' 項，已取消 '+c.cancelled+' 項，待核准 '+c.pending+' 項">'
         +'<span class="cal-day-top"><span class="cal-date-num">'+d.getDate()+'</span>'+(c.total?'<span class="cal-total">'+c.total+' 項</span>':'')+'</span>'
         +'<span class="cal-icons">'+platforms.map(p=>PLATFORMS[p].icon).join('')+'</span>'
         +'<span class="cal-counts">'+(lines.length?lines.join(''):'<span class="cal-empty">無排程</span>')+'</span></button>';
@@ -715,7 +719,7 @@ setMode("year");
     const weekdays=['日','一','二','三','四','五','六'];
     const title=d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate()+'（週'+weekdays[d.getDay()]+'）';
     let html='<div class="cal-detail-head"><h3>'+title+'</h3><span class="cal-detail-summary">'
-      +(filter==='all'?'全部社群':PLATFORMS[filter].label)+'：共 '+c.total+' 項｜已發布 '+c.published+'｜已核准 '+c.approved+'｜待核准 '+c.pending+'</span></div>';
+      +(filter==='all'?'全部社群':PLATFORMS[filter].label)+'：共 '+c.total+' 項｜已發布 '+c.published+'｜已核准 '+c.approved+'｜已預約 '+c.booked+'｜已取消 '+c.cancelled+'｜待核准 '+c.pending+'</span></div>';
     if(posts.length){
       html+='<div class="cal-items">'+posts.map(p=>
         '<article class="cal-item"><div class="cal-item-icon">'+PLATFORMS[p.platform].icon+'</div><div class="cal-item-main">'
