@@ -580,7 +580,7 @@ applyAll=function(mode,i){
   if(mode==="year"){el.textContent=el.dataset.year;return;}
   const panel=el.closest(".panel"), id=panel?panel.id:"";
   if(id==="lineBranches"){el.textContent=i===11?"統計區間：四週2026/11/19–12/16（W32–W35）＋好友截至2026/12/28、綁定截至2026/12/22":"四週統計：該月資料待補";return;}
-  if(i===11){el.textContent="統計區間：2026/12/01–"+(decCut[id]||"12/22")+"（非完整月，截止"+(decCut[id]||"12/22")+"）";return;}
+  if(i===11){el.textContent="統計區間：2026/12/01–"+(decCut[id]||"12/28")+"（非完整月，截止"+(decCut[id]||"12/28")+"）";return;}
   el.textContent="統計區間：2026/"+String(i+1).padStart(2,"0")+"/01–"+String(i+1).padStart(2,"0")+"/"+days[i];
  });
  // 本月重點：單月不顯示全年口徑條目；非12月整區隱藏（CSS），12月只留12月條目
@@ -770,4 +770,97 @@ applyAll=function(mode,i){
  if(sc)sc.textContent=mode==="year"?"目前口徑：全年累計｜官方／總院／其他分院各 Top 10（依開封率）":"目前口徑："+m+"｜官方／總院／其他分院分開，依開封率排序；逐則未匯入者標示待補";
  if(mode==="month")lp.querySelectorAll("th").forEach(th=>{if(th.textContent==="排名")th.textContent="序號";});
 };
-</script><style>#backToTopBtn{position:fixed;right:20px;bottom:24px;z-index:9999;display:none;align-items:center;gap:6px;padding:11px 16px;border:0;border-radius:999px;background:#7a1f2b;color:#fff;font-size:14px;font-weight:700;letter-spacing:.04em;box-shadow:0 8px 24px rgba(0,0,0,.25);cursor:pointer}#backToTopBtn:hover{background:#962a38}#backToTopBtn.show{display:inline-flex}@media(max-width:640px){#backToTopBtn{right:14px;bottom:16px;padding:10px 14px}}</style><button id="backToTopBtn" type="button" aria-label="回到最頂部">↑ 回到頂部</button><script>(function(){var b=document.getElementById('backToTopBtn');function s(){b.classList.toggle('show',window.scrollY>400);}window.addEventListener('scroll',s,{passive:true});s();b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});})();</script></body></html>
+</script><script id="formalMonthFixScript">
+/* 正式站單月模式檢視修正（對應 v9 示意版 v13/v16 修正，依正式站自身結構套用，2026-12-29）：
+   1) 單月模式不顯示「綁定沿用前次統計（至12/22）」字樣→改存量不帶日期；全年模式還原
+   2) LINE 群發成效表「整年度開封率」列於單月模式隱藏；全年還原
+   3) 各區「最新月 12月」附註段：非12月單月模式隱藏；12月 LINE 版「全年總數／平均」改「總數／平均」
+   4) 數據一覽表附註：單月改「X月重點（單月口徑）」＋當月條目，各月皆顯示；全年還原
+   （12月統計區間至12/28 已直接修正原稽核腳本 decCut 預設值） */
+(function(){
+  var saved=[]; // {node, text}
+  function saveNode(n){ for(var i=0;i<saved.length;i++) if(saved[i].node===n) return; saved.push({node:n,text:n.nodeValue}); }
+  function fixText(t){
+    t=t.replace(/綁定數沿用前次統計（至\s*2026\/12\/22，嘉義西區 167 為延續值）/g,'綁定數為目前存量（嘉義西區 167 為延續值）');
+    t=t.replace(/綁定沿用前次統計（至\s*2026\/12\/22，嘉義西區 167 為延續值）/g,'綁定為目前存量（嘉義西區 167 為延續值）');
+    t=t.replace(/；綁定沿用前次統計（至\s*(2026\/)?12\/22）/g,'');
+    t=t.replace(/綁定沿用前次統計（至\s*(2026\/)?12\/22）/g,'綁定為目前存量');
+    t=t.replace(/綁定沿用前次統計至\s*12\/22/g,'綁定為目前存量');
+    t=t.replace(/沿用前次統計至\s*12\/22/g,'目前存量');
+    t=t.replace(/沿用前次統計（至\s*(2026\/)?12\/22）/g,'目前存量');
+    return t;
+  }
+  function fmt(n){ return n==null ? '—' : Math.round(n).toLocaleString('en-US'); }
+  function pct(v){ return v==null ? '—' : (v*100).toFixed(2)+'%'; }
+  function iv(p, name, i){ var it=(ITEMS[p]||[]).find(function(x){return x.name===name;}); return it ? it.values[i] : null; }
+  var noteBox=null;
+  document.querySelectorAll('.note').forEach(function(el){ if(el.querySelector('.note-title')) noteBox=el; });
+  var noteTitle=noteBox?noteBox.querySelector('.note-title'):null;
+  var noteUl=noteBox?noteBox.querySelector('ul'):null;
+  var origNoteTitle=noteTitle?noteTitle.textContent:null;
+  var origNoteUl=noteUl?noteUl.innerHTML:null;
+  function hideEl(el){ if(el.dataset.fmDisp===undefined) el.dataset.fmDisp=el.style.display||''; el.style.display='none'; }
+  function showEl(el){ if(el.dataset.fmDisp!==undefined){ el.style.display=el.dataset.fmDisp; delete el.dataset.fmDisp; } }
+  function applyMonth(){
+    var selEl=document.getElementById('monthSel');
+    var idx=selEl? (+selEl.value) : 11;
+    var M=(idx+1)+'月';
+    /* 1) lineBranches 區沿用字樣→存量（不帶日期） */
+    var bp=document.getElementById('lineBranches');
+    if(bp){
+      var walker=document.createTreeWalker(bp, NodeFilter.SHOW_TEXT, {acceptNode:function(n){
+        var p=n.parentElement; if(!p) return NodeFilter.FILTER_REJECT;
+        if(p.tagName==='SCRIPT'||p.tagName==='STYLE') return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }});
+      var list=[], nn; while(nn=walker.nextNode()) list.push(nn);
+      list.forEach(function(n){
+        var v=n.nodeValue; if(!v || v.indexOf('沿用')<0) return;
+        var nv=fixText(v);
+        if(nv!==v){ saveNode(n); n.nodeValue=nv; }
+      });
+    }
+    /* 2) 整年度開封率 列隱藏 */
+    document.querySelectorAll('#lineItems table tr').forEach(function(tr){
+      var td=tr.querySelector('td');
+      if(td && td.textContent.trim().indexOf('整年度開封率')===0) hideEl(tr);
+    });
+    /* 3) 最新月 12月 附註段 */
+    document.querySelectorAll('.trend-latest-note').forEach(function(el){
+      if(idx!==11){ hideEl(el); return; }
+      showEl(el);
+      var w=document.createTreeWalker(el, NodeFilter.SHOW_TEXT); var tn;
+      while(tn=w.nextNode()){ if(tn.nodeValue && tn.nodeValue.indexOf('全年總數')>=0){ saveNode(tn); tn.nodeValue=tn.nodeValue.replace(/全年總數／平均/g,'總數／平均'); } }
+    });
+    /* 4) 一覽表附註改單月口徑、各月皆顯示 */
+    if(noteBox && noteTitle && noteUl){
+      noteBox.style.display='block';
+      noteTitle.textContent=M+'重點（單月口徑）';
+      var offCnt=iv('line','群發次數',idx), offSend=iv('line','發送數',idx), offOpen=iv('line','開封數',idx);
+      var offRate=iv('line','開封率',idx), brRate=iv('lineBranch','開封率',idx);
+      var igV=iv('ig','瀏覽次數',idx);
+      noteUl.innerHTML=
+        '<li><b class="note-label" style="--dot:#1877F2">Facebook</b><span><span class="note-main">'+M+'粉專瀏覽 <mark class="key">'+fmt(DATA[idx].fb)+'</mark>／貼文瀏覽 '+fmt(iv('fb','貼文瀏覽',idx))+'／貼文 '+fmt(iv('fb','貼文數',idx))+' 篇</span></span></li>'
+        +'<li><b class="note-label" style="--dot:#06C755">LINE</b><span><span class="note-main">'+M+'開封率：官方 <mark class="key">'+(offSend===0?'無群發':pct(offRate))+'</mark>、院所 <mark class="key">'+pct(brRate)+'</mark></span><span class="note-sub">官方群發 '+fmt(offCnt)+' 次、傳送 '+fmt(offSend)+'／開封 '+fmt(offOpen)+'</span></span></li>'
+        +'<li><b class="note-label" style="--dot:#000">Threads</b><span><span class="note-main">'+M+'瀏覽 <mark class="key">'+fmt(iv('threads','瀏覽次數',idx))+'</mark>／按讚 '+fmt(iv('threads','按讚數',idx))+'</span></span></li>'
+        +'<li><b class="note-label" style="--dot:#d62976">Instagram</b><span><span class="note-main">'+M+'瀏覽 '+(igV==null?'待補（逐月拆分尚未匯入）':'<mark class="key">'+fmt(igV)+'</mark>')+'</span></span></li>'
+        +'<li><b class="note-label" style="--dot:#b07d2b">官網 GA</b><span><span class="note-main">'+M+'瀏覽 <mark class="key">'+fmt(iv('ga','總瀏覽數',idx))+'</mark>／活躍 '+fmt(iv('ga','活躍使用者 MAU',idx))+'／新使用者 '+fmt(iv('ga','新使用者',idx))+((idx===8||idx===9)?'（官網轉換期統計中斷）':'')+'</span></span></li>';
+    }
+  }
+  function applyYear(){
+    saved.forEach(function(s){ if(s.node && s.node.isConnected) s.node.nodeValue=s.text; });
+    saved=[];
+    document.querySelectorAll('[data-fm-disp]').forEach(function(el){ el.style.display=el.dataset.fmDisp; delete el.dataset.fmDisp; });
+    if(noteBox){ noteBox.style.display=''; if(noteTitle && origNoteTitle!=null) noteTitle.textContent=origNoteTitle; if(noteUl && origNoteUl!=null) noteUl.innerHTML=origNoteUl; }
+  }
+  function schedule(){ setTimeout(function(){
+    var mode=document.body.getAttribute('data-mode');
+    if(mode==='month') applyMonth(); else applyYear();
+  },80); }
+  var _prev=window.setMode;
+  window.setMode=function(mode){ _prev(mode); schedule(); };
+  var selEl=document.getElementById('monthSel');
+  if(selEl) selEl.addEventListener('change', schedule);
+})();
+</script>
+<style>#backToTopBtn{position:fixed;right:20px;bottom:24px;z-index:9999;display:none;align-items:center;gap:6px;padding:11px 16px;border:0;border-radius:999px;background:#7a1f2b;color:#fff;font-size:14px;font-weight:700;letter-spacing:.04em;box-shadow:0 8px 24px rgba(0,0,0,.25);cursor:pointer}#backToTopBtn:hover{background:#962a38}#backToTopBtn.show{display:inline-flex}@media(max-width:640px){#backToTopBtn{right:14px;bottom:16px;padding:10px 14px}}</style><button id="backToTopBtn" type="button" aria-label="回到最頂部">↑ 回到頂部</button><script>(function(){var b=document.getElementById('backToTopBtn');function s(){b.classList.toggle('show',window.scrollY>400);}window.addEventListener('scroll',s,{passive:true});s();b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});})();</script></body></html>
