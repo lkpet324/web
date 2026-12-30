@@ -479,7 +479,7 @@ function switchBranch(b){if(!DATA[b])return;branch=b;if(!DATA[b].months[selected
     if(m)p.after(revCompare(moneyNum(m[2]),moneyNum(m[1]),branch==='西門'?'去年同期（派報金華院 12/01–12/09）':'去年同期（12/01–12/16）'));
   });
   // visits comparison bars (December): current vs last-month same period vs year-ago vs peak month
-  const VISITS={'中山':{cur:84,prev:76,yoy:54,peak:{label:'2026/10',value:134,note:'完整月（10/01–10/31）'}},'西門':{cur:141,prev:165,yoy:72,peak:{label:'2026/10',value:269,note:'完整月（10/01–10/31）'}}};
+  const VISITS={'中山':{cur:112,prev:76,yoy:54,peak:{label:'2026/10',value:134,note:'完整月（10/01–10/31）'}},'西門':{cur:201,prev:165,yoy:72,peak:{label:'2026/10',value:269,note:'完整月（10/01–10/31）'}}};
   const sec1=main.querySelector('#sec1');
   if(sec1&&typeof selectedMonth!=='undefined'&&selectedMonth==='12'&&!sec1.querySelector('.visit-compare')){
     const v=VISITS[branch]||VISITS['中山'];
