@@ -1,0 +1,720 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>慈愛 LINE 年度比較｜2025 vs 2026</title>
+<style>
+  :root{
+    --line:#06C755; --line-dark:#04a244; --ink:#1c2b21; --sub:#5c6f63;
+    --bg:#f4f7f4; --card:#ffffff; --y25:#a9dfc0; --y25ink:#7d927f;
+    --line-soft:#e3f6ea; --border:#e2eae3; --amber:#b97d10;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;padding:28px 16px 48px}
+  .wrap{max-width:1060px;margin:0 auto}
+  header{margin-bottom:18px}
+  .badge{display:inline-block;background:var(--line);color:#fff;font-weight:700;font-size:13px;padding:3px 12px;border-radius:999px;letter-spacing:.08em}
+  h1{font-size:30px;margin:10px 0 6px;letter-spacing:.02em}
+  h1 .vs{color:var(--line-dark)}
+  .scope{color:var(--sub);font-size:14px;max-width:900px}
+  section{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px 22px 18px;margin-bottom:18px;box-shadow:0 1px 3px rgba(20,60,35,.05)}
+  h2{font-size:19px;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+  h2::before{content:"";width:9px;height:9px;border-radius:3px;background:var(--line)}
+  .sec-sub{color:var(--sub);font-size:13px;margin-bottom:14px}
+  /* KPI */
+  .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+  .kpi{background:linear-gradient(180deg,#fbfffc,#f2faf4);border:1px solid var(--border);border-radius:14px;padding:14px 14px 12px}
+  .kpi-label{font-size:13px;color:var(--sub);font-weight:700;margin-bottom:8px}
+  .kpi-vals{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+  .kpi-vals .v25{font-size:19px;color:var(--y25ink);font-weight:700}
+  .kpi-vals .arrow{color:#a9bcad;font-size:14px}
+  .kpi-vals .v26{font-size:26px;color:var(--ink);font-weight:800}
+  .kpi-delta{margin-top:6px;color:var(--line-dark);font-weight:800;font-size:16px}
+  .kpi-delta .du{font-size:12px;color:var(--sub);font-weight:600}
+  /* legend */
+  .legend{display:flex;gap:18px;font-size:13px;color:var(--sub);margin-bottom:12px}
+  .legend i{display:inline-block;width:22px;height:9px;border-radius:3px;margin-right:6px;vertical-align:middle}
+  .lg25{background:var(--y25)} .lg26{background:var(--line-dark)}
+  /* branch bars */
+  .brow{display:grid;grid-template-columns:150px 1fr 92px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px dashed var(--border)}
+  .brow:last-child{border-bottom:none}
+  .bname{font-size:14px;font-weight:700}
+  .btracks{display:flex;flex-direction:column;gap:3px}
+  .btrack{position:relative;height:17px;background:#f0f4f0;border-radius:5px}
+  .bar{height:100%;border-radius:5px;min-width:2px}
+  .b25{background:var(--y25)} .b26{background:var(--line-dark)}
+  .bval{position:absolute;left:calc(100% + 0px);top:0;font-size:0}
+  .btrack .bval{position:static;font-size:12px;color:var(--sub);margin-left:6px}
+  .btrack{display:flex;align-items:center}
+  .btrack .bar{flex:none}
+  .bval.strong{color:var(--ink);font-weight:800}
+  .bdelta{text-align:right;color:var(--line-dark);font-weight:800;font-size:14px;line-height:1.3}
+  .bdelta span{font-size:12px}
+  /* table */
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{padding:8px 10px;border-bottom:1px solid var(--border);text-align:right;font-variant-numeric:tabular-nums}
+  th:first-child,td:first-child{text-align:left}
+  thead th{color:var(--sub);font-size:12.5px;border-bottom:2px solid var(--border)}
+  td.strong{font-weight:800}
+  td.up{color:var(--line-dark);font-weight:700}
+  tr.total td{font-weight:800;background:var(--line-soft);border-bottom:none}
+  tr.na td{color:#98a89b}
+  .ghead{margin:16px 0 4px;padding:6px 12px;background:var(--line);color:#fff;font-weight:800;font-size:14px;border-radius:8px}
+  .ghead.first{margin-top:0}
+  tr.ghead td{background:var(--line);color:#fff;font-weight:800;text-align:left;border-bottom:none}
+  tr.subtotal td{font-weight:800;background:#eef7f0;border-bottom:2px solid var(--border)}
+  .note-cell{font-size:12.5px;color:var(--amber)!important;text-align:left}
+  /* svg chart */
+  .chart{width:100%;height:auto}
+  .chart .grid{stroke:#e6eee7;stroke-width:1}
+  .chart .axis{font-size:11px;fill:#84948a}
+  .chart .line25{fill:none;stroke:var(--line-dark);stroke-width:2.5}
+  .chart circle{fill:var(--line-dark)}
+  .chart .svglab{font-size:11px;fill:#47614e;text-anchor:middle;font-weight:700}
+  .chart .pt26{fill:#fff;stroke:var(--line);stroke-width:3}
+  .chart .svglab26{font-size:12.5px;fill:var(--line-dark);font-weight:800}
+  /* messages */
+  .mrow{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--border)}
+  .mrow:last-child{border-bottom:none}
+  .mname{font-weight:800;font-size:14px}
+  .mtracks{display:flex;flex-direction:column;gap:3px}
+  .msg-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+  .msg-card{border:1px solid var(--border);border-radius:12px;padding:12px 14px;background:#fbfdfb}
+  .msg-card h3{font-size:14px;margin-bottom:6px;color:var(--ink)}
+  .msg-card .big{font-size:21px;font-weight:800}
+  .msg-card p{font-size:13px;color:var(--sub)}
+  .msg-card .hl{color:var(--line-dark);font-weight:800}
+
+  /* === chart redesign === */
+  .kpi-big{font-size:30px;font-weight:800;line-height:1.15;margin:2px 0 10px}
+  .kbar-row{display:grid;grid-template-columns:34px 1fr 52px;gap:6px;align-items:center;margin-top:5px}
+  .kbar-tag{font-size:11.5px;color:var(--sub);font-weight:700}
+  .ktrack{height:13px;background:#eef3ee;border-radius:5px;overflow:hidden}
+  .kbar{height:100%;border-radius:5px;min-width:2px}
+  .kb25{background:var(--y25)} .kb26{background:var(--line-dark)}
+  .kbar-val{font-size:12.5px;color:var(--sub);text-align:right;font-variant-numeric:tabular-nums}
+  .kbar-val.strong{color:var(--ink);font-weight:800}
+  .kpi .pill{display:inline-block;background:var(--line-soft);border-radius:999px;padding:1px 9px}
+  .donuts{display:flex;gap:10px;justify-content:space-around;margin:4px 0 8px}
+  .donut-wrap{text-align:center}
+  .donut{width:76px;height:76px}
+  .donut-bg{fill:none;stroke:#edf2ed;stroke-width:10}
+  .donut-fg{fill:none;stroke-width:10;stroke-linecap:round}
+  .donut-txt{font-size:16px;font-weight:800;fill:var(--ink);text-anchor:middle}
+  .donut-lab{font-size:12px;color:var(--sub);font-weight:700;margin-top:2px}
+  /* top3 */
+  .top3{display:flex;flex-direction:column;gap:12px}
+  .t3row{display:grid;grid-template-columns:44px 118px 1fr 168px;gap:12px;align-items:center}
+  .medal{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;color:#fff;justify-self:center}
+  .m1{background:linear-gradient(145deg,#e9b949,#c9930a)}
+  .m2{background:linear-gradient(145deg,#c3ccd1,#8f9aa1)}
+  .m3{background:linear-gradient(145deg,#d89a63,#a96a35)}
+  .t3name{font-size:15.5px;font-weight:800}
+  .t3delta{text-align:right;color:var(--line-dark);font-weight:800;font-size:16px;line-height:1.35}
+  .t3delta span{font-size:12.5px}
+  /* table rate pill */
+  td .pill{display:inline-block;background:var(--line-soft);color:var(--line-dark);border-radius:999px;padding:1px 9px;font-weight:800}
+  /* 2025 branch open-rate rows */
+  .orow{display:grid;grid-template-columns:120px 1fr 150px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px dashed var(--border)}
+  .orow:last-child{border-bottom:none}
+  .orate{text-align:right;line-height:1.3}
+  .orate .r{font-size:17px;font-weight:800;color:var(--line-dark)}
+  .orate .d{font-size:12px;color:var(--sub)}
+  .orate .gdelta{font-size:12px;font-weight:800}
+  .orate .gdelta.up{color:var(--line-dark)}
+  .orate .gdelta.dn{color:var(--amber)}
+  .bname .gsub{display:block;font-size:12px;color:var(--sub);font-weight:400}
+  .orow.na .bname,.orow.na .orate .r{color:#98a89b}
+  .dtracks{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .dtracks .donuts{margin:0;justify-content:flex-start}
+  .dcounts{font-size:12.5px;color:var(--sub);line-height:1.7}
+  .dcounts b{color:var(--ink)}
+  .sec-note{font-size:12.5px;color:var(--sub);margin-top:10px}
+  .sec-note b{color:var(--ink)}
+  /* message bars */
+  .mgroups{display:flex;flex-direction:column;gap:18px;margin-top:6px}
+  .mgroup{border:1px solid var(--border);border-radius:12px;padding:14px 16px 12px;background:#fbfdfb}
+  .mgroup-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+  .mgroup-head h3{font-size:15px}
+  .mgroup-head .cnt{font-size:22px;font-weight:800;color:var(--line-dark)}
+  .mgroup-head .rate{margin-left:auto;background:var(--line);color:#fff;font-weight:800;font-size:13px;border-radius:999px;padding:2px 12px}
+  .mbar-row{display:grid;grid-template-columns:40px 1fr 118px;gap:8px;align-items:center;margin-top:6px}
+  .mbar-tag{font-size:12.5px;color:var(--sub);font-weight:700}
+  .mtrack2{height:16px;background:#eef3ee;border-radius:5px;overflow:hidden}
+  .mbar{height:100%;border-radius:5px;min-width:2px}
+  .mb-send{background:var(--y25)} .mb-open{background:var(--line-dark)}
+  .mbar-val{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+  .mgroup .mnote{font-size:12.5px;color:var(--sub);margin-top:8px}
+  @media (max-width:900px){.t3row{grid-template-columns:40px 96px 1fr 128px}.mbar-row{grid-template-columns:36px 1fr 96px}}
+
+  /* plan badges & usage */
+  .plan-badge{display:inline-block;border-radius:999px;padding:1px 10px;font-size:12px;font-weight:800;white-space:nowrap}
+  .plan-h{background:var(--line-dark);color:#fff}
+  .plan-m{background:var(--line-soft);color:var(--line-dark)}
+  .plan-l{background:#eef1ee;color:#84948a}
+  .plan-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+  .plan-card{border-radius:12px;padding:12px 14px;border:1px solid var(--border)}
+  .plan-card.h{background:var(--line-dark);color:#fff}
+  .plan-card.m{background:var(--line-soft)}
+  .plan-card.l{background:#f1f4f1;color:var(--sub)}
+  .plan-card .pc-t{font-size:13px;font-weight:700;opacity:.85}
+  .plan-card .pc-n{font-size:24px;font-weight:800;line-height:1.25}
+  .plan-card .pc-n span{font-size:13px;font-weight:700}
+  .plan-card .pc-d{font-size:12.5px;opacity:.85}
+  .urow{display:grid;grid-template-columns:120px 1fr 190px 74px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px dashed var(--border)}
+  .urow:last-child{border-bottom:none}
+  .urate{text-align:right;line-height:1.3}
+  .urate .r{font-size:17px;font-weight:800;color:var(--line-dark)}
+  .urate .d{font-size:12px;color:var(--sub)}
+  .full-flag{display:inline-block;background:#fdeeda;color:var(--amber);border:1px solid #f0d9ae;border-radius:999px;padding:0 8px;font-size:11.5px;font-weight:800;margin-left:6px}
+  .bar-full{background:#e8a33d !important}
+  @media (max-width:900px){.plan-cards{grid-template-columns:1fr}.urow{grid-template-columns:96px 1fr 130px 64px}}
+  /* conclusions */
+  .concl{list-style:none}
+  .concl li{padding:10px 2px 10px 34px;position:relative;border-bottom:1px dashed var(--border);font-size:15px}
+  .concl li:last-child{border-bottom:none}
+  .concl li b{color:var(--line-dark)}
+  .concl .n{position:absolute;left:0;top:9px;width:24px;height:24px;border-radius:50%;background:var(--line);color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+  /* collapsible details */
+  section.foldsec{padding:0;overflow:hidden}
+  details summary{cursor:pointer;list-style:none;padding:18px 22px;font-size:17px;font-weight:800;display:flex;align-items:center;gap:8px;color:var(--ink)}
+  details summary::-webkit-details-marker{display:none}
+  details summary::before{content:"";width:9px;height:9px;border-radius:3px;background:var(--line)}
+  details summary::after{content:"展開 ▾";margin-left:auto;font-size:13px;color:var(--line-dark);font-weight:700}
+  details[open ] summary::after{content:"收合 ▴"}
+  details summary:hover{background:#f7fbf7}
+  .fold-body{padding:2px 22px 18px;border-top:1px dashed var(--border)}
+  .fold-h{font-size:16px;margin:16px 0 4px;color:var(--ink)}
+  footer{color:var(--sub);font-size:12.5px;line-height:1.7}
+  footer b{color:var(--ink)}
+  @media (max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.msg-cards{grid-template-columns:1fr}.brow{grid-template-columns:104px 1fr 74px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="badge">LINE 官方帳號</span>
+  <h1>慈愛 LINE 年度比較 <span class="vs">2025 vs 2026</span></h1>
+  <p class="scope">比較口徑：2025 全年 vs 2026 年至 12/29–12/30，好友與綁定皆為年末存量相比；詳細口徑見頁尾附註。</p>
+</header>
+
+<section>
+  <h2>核心指標對比</h2>
+  <p class="sec-sub">左為 2025 年末、右為 2026 年末；開封率為官方帳號對官方帳號比較。</p>
+  <div class="kpis"><div class="kpi">
+      <div class="kpi-label">好友總數（全帳號）</div>
+      <div class="kpi-big">13,242</div>
+      <div class="kbar-row"><span class="kbar-tag">2025</span><div class="ktrack"><div class="kbar kb25" style="width:49.2%"></div></div><span class="kbar-val">6,512</span></div>
+      <div class="kbar-row"><span class="kbar-tag">2026</span><div class="ktrack"><div class="kbar kb26" style="width:100%"></div></div><span class="kbar-val strong">13,242</span></div>
+      <div class="kpi-delta"><span class="pill">▲ +6,730</span> <span class="du">+103.3%</span></div>
+    </div><div class="kpi">
+      <div class="kpi-label">官方好友</div>
+      <div class="kpi-big">3,545</div>
+      <div class="kbar-row"><span class="kbar-tag">2025</span><div class="ktrack"><div class="kbar kb25" style="width:82.3%"></div></div><span class="kbar-val">2,917</span></div>
+      <div class="kbar-row"><span class="kbar-tag">2026</span><div class="ktrack"><div class="kbar kb26" style="width:100%"></div></div><span class="kbar-val strong">3,545</span></div>
+      <div class="kpi-delta"><span class="pill">▲ +628</span> <span class="du">+21.5%</span></div>
+    </div><div class="kpi">
+      <div class="kpi-label">綁定總數</div>
+      <div class="kpi-big">9,334</div>
+      <div class="kbar-row"><span class="kbar-tag">2025</span><div class="ktrack"><div class="kbar kb25" style="width:37.7%"></div></div><span class="kbar-val">3,516</span></div>
+      <div class="kbar-row"><span class="kbar-tag">2026</span><div class="ktrack"><div class="kbar kb26" style="width:100%"></div></div><span class="kbar-val strong">9,334</span></div>
+      <div class="kpi-delta"><span class="pill">▲ +5,818</span> <span class="du">+165.5%</span></div>
+    </div><div class="kpi">
+      <div class="kpi-label">整體綁定率</div>
+      <div class="donuts">
+        <div class="donut-wrap"><svg class="donut" viewBox="0 0 84 84" role="img" aria-label="54.0%"><circle cx="42" cy="42" r="30" class="donut-bg"/><circle cx="42" cy="42" r="30" class="donut-fg" stroke="#7d927f" stroke-dasharray="101.8 188.5" transform="rotate(-90 42 42)"/><text x="42" y="48" class="donut-txt">54.0%</text></svg><div class="donut-lab">2025</div></div>
+        <div class="donut-wrap"><svg class="donut" viewBox="0 0 84 84" role="img" aria-label="70.5%"><circle cx="42" cy="42" r="30" class="donut-bg"/><circle cx="42" cy="42" r="30" class="donut-fg" stroke="#06C755" stroke-dasharray="132.9 188.5" transform="rotate(-90 42 42)"/><text x="42" y="48" class="donut-txt">70.5%</text></svg><div class="donut-lab">2026</div></div>
+      </div>
+      <div class="kpi-delta"><span class="pill">▲ +16.5</span> <span class="du">個百分點</span></div>
+    </div><div class="kpi">
+      <div class="kpi-label">官方訊息開封率</div>
+      <div class="donuts">
+        <div class="donut-wrap"><svg class="donut" viewBox="0 0 84 84" role="img" aria-label="27.9%"><circle cx="42" cy="42" r="30" class="donut-bg"/><circle cx="42" cy="42" r="30" class="donut-fg" stroke="#7d927f" stroke-dasharray="52.6 188.5" transform="rotate(-90 42 42)"/><text x="42" y="48" class="donut-txt">27.9%</text></svg><div class="donut-lab">2025</div></div>
+        <div class="donut-wrap"><svg class="donut" viewBox="0 0 84 84" role="img" aria-label="29.8%"><circle cx="42" cy="42" r="30" class="donut-bg"/><circle cx="42" cy="42" r="30" class="donut-fg" stroke="#06C755" stroke-dasharray="56.2 188.5" transform="rotate(-90 42 42)"/><text x="42" y="48" class="donut-txt">29.8%</text></svg><div class="donut-lab">2026</div></div>
+      </div>
+      <div class="kpi-delta"><span class="pill">▲ +1.9</span> <span class="du">個百分點</span></div>
+    </div></div>
+</section>
+
+<section>
+  <h2>好友成長前三名</h2>
+  <p class="sec-sub">依一年新增人數排名：小帳號基期低、一年衝上千人規模，長條依 2026 年好友數同尺度比較。</p>
+  <div class="top3">
+<div class="t3row">
+      <div class="medal m1">1</div>
+      <div class="t3name">台北總院</div>
+      <div class="btracks">
+        <div class="btrack"><div class="bar b25" style="width:2.0%"></div><span class="bval">2025 28</span></div>
+        <div class="btrack"><div class="bar b26" style="width:100.0%"></div><span class="bval strong">2026 1,415</span></div>
+      </div>
+      <div class="t3delta">▲ +1,387<br><span>+4953.6%</span></div>
+    </div><div class="t3row">
+      <div class="medal m2">2</div>
+      <div class="t3name">台中總院</div>
+      <div class="btracks">
+        <div class="btrack"><div class="bar b25" style="width:26.1%"></div><span class="bval">2025 370</span></div>
+        <div class="btrack"><div class="bar b26" style="width:97.7%"></div><span class="bval strong">2026 1,383</span></div>
+      </div>
+      <div class="t3delta">▲ +1,013<br><span>+273.8%</span></div>
+    </div><div class="t3row">
+      <div class="medal m3">3</div>
+      <div class="t3name">台南總院</div>
+      <div class="btracks">
+        <div class="btrack"><div class="bar b25" style="width:38.9%"></div><span class="bval">2025 551</span></div>
+        <div class="btrack"><div class="bar b26" style="width:82.7%"></div><span class="bval strong">2026 1,170</span></div>
+      </div>
+      <div class="t3delta">▲ +619<br><span>+112.3%</span></div>
+    </div>  </div>
+</section>
+
+
+<section>
+  <h2>各院好友數對比</h2>
+  <p class="sec-sub">同一把尺比較：長條長度依 2026 年最大帳號（慈愛官方 3,545）為基準。</p>
+  <div class="legend"><span><i class="lg25"></i>2025 年末</span><span><i class="lg26"></i>2026 年末</span></div>
+  <div class="ghead first">官方帳號</div>
+  <div class="brow">
+      <div class="bname">慈愛官方</div>
+      <div class="btracks">
+        <div class="btrack"><div class="bar b25" style="width:82.3%"></div><span class="bval">2,917</span></div>
+        <div class="btrack"><div class="bar b26" style="width:100.0%"></div><span class="bval strong">3,545</span></div>
+      </div>
+      <div class="bdelta">+628<br><span>+21.5%</span></div>
+    </div>
+<div class="ghead">總院</div>
+<div class="brow">
+      <div class="bname">台北總院</div>
+      <div class="btracks">
+        <div class="btrack"><div class="bar b25" style="width:0.8%"></div><span class="bval">28</span></div>
+        <div class="btrack"><div class="bar b26" style="width:39.9%"></div><span class="bval strong">1,415</span></div>
+      </div>
+      <div class="bdelta">+1,387<br><span>+4953.6%</span></div>
+    </div>
+<div class="brow">
+      <div class="bname">台中總院</div>
+      <div class="btracks">
+        <div class="btrack"><div class="bar b25" style="width:10.4%"></div><span class="bval">370</span></div>
+        <div class="btrack"><div class="bar b26" style="width:39.0%"></div><span class="bval strong">1,383</span></div>
+      </div>
+      <div class="bdelta">+1,013<br><span>+273.8%</span></div>
+    </div>
+<div class="brow">
+      <div class="bname">台南總院</div>
+      <div class="btracks">
+        <div class="btrack"><div class="bar b25" style="width:15.5%"></div><span class="bval">551</span></div>
+        <div class="btrack"><div class="bar b26" style="width:33.0%"></div><span class="bval strong">1,170</span></div>
+      </div>
+      <div class="bdelta">+619<br><span>+112.3%</span></div>
+    </div>
+<div class="ghead">各院</div>
+<div class="brow">
+      <div class="bname">曼哈頓</div>
+      <div class="btracks">
+        <div class="btrack"><div class="bar b25" style="width:14.9%"></div><span class="bval">529</span></div>
+        <div class="btrack"><div class="bar b26" style="width:21.5%"></div><span class="bval strong">763</span></div>
+      </div>
+      <div class="bdelta">+234<br><span>+44.2%</span></div>
+    </div>
+<div class="brow">
+      <div class="bname">北屯</div>
+      <div class="btracks">
+        <div class="btrack"><div class="bar b25" style="width:12.0%"></div><span class="bval">424</span></div>
+        <div class="btrack"><div class="bar b26" style="width:19.5%"></div><span class="bval strong">693</span></div>
+      </div>
+      <div class="bdelta">+269<br><span>+63.4%</span></div>
+    </div>
+<div class="brow">
+      <div class="bname">縣府</div>
+      <div class="btracks">
+        <div class="btrack"><div class="bar b25" style="width:7.8%"></div><span class="bval">275</span></div>
+        <div class="btrack"><div class="bar b26" style="width:18.3%"></div><span class="bval strong">648</span></div>
+      </div>
+      <div class="bdelta">+373<br><span>+135.6%</span></div>
+    </div>
+<div class="brow">
+      <div class="bname">彰化中山</div>
+      <div class="btracks">
+        <div class="btrack"><div class="bar b25" style="width:3.8%"></div><span class="bval">134</span></div>
+        <div class="btrack"><div class="bar b26" style="width:9.5%"></div><span class="bval strong">336</span></div>
+      </div>
+      <div class="bdelta">+202<br><span>+150.7%</span></div>
+    </div>
+<div class="brow">
+      <div class="bname">中華</div>
+      <div class="btracks">
+        <div class="btrack"><div class="bar b25" style="width:3.2%"></div><span class="bval">115</span></div>
+        <div class="btrack"><div class="bar b26" style="width:12.0%"></div><span class="bval strong">426</span></div>
+      </div>
+      <div class="bdelta">+311<br><span>+270.4%</span></div>
+    </div>
+<div class="brow">
+      <div class="bname">西門（2025 為金華分院）</div>
+      <div class="btracks">
+        <div class="btrack"><div class="bar b25" style="width:4.3%"></div><span class="bval">152</span></div>
+        <div class="btrack"><div class="bar b26" style="width:14.1%"></div><span class="bval strong">501</span></div>
+      </div>
+      <div class="bdelta">+349<br><span>+229.6%</span></div>
+    </div>
+<div class="brow">
+      <div class="bname">大灣</div>
+      <div class="btracks">
+        <div class="btrack"><div class="bar b25" style="width:4.7%"></div><span class="bval">166</span></div>
+        <div class="btrack"><div class="bar b26" style="width:10.4%"></div><span class="bval strong">368</span></div>
+      </div>
+      <div class="bdelta">+202<br><span>+121.7%</span></div>
+    </div>
+<div class="brow">
+      <div class="bname">仁德</div>
+      <div class="btracks">
+        <div class="btrack"><div class="bar b25" style="width:2.6%"></div><span class="bval">91</span></div>
+        <div class="btrack"><div class="bar b26" style="width:16.8%"></div><span class="bval strong">597</span></div>
+      </div>
+      <div class="bdelta">+506<br><span>+556.0%</span></div>
+    </div>
+<div class="brow">
+      <div class="bname">高雄</div>
+      <div class="btracks">
+        <div class="btrack"><div class="bar b25" style="width:14.0%"></div><span class="bval">495</span></div>
+        <div class="btrack"><div class="bar b26" style="width:26.5%"></div><span class="bval strong">939</span></div>
+      </div>
+      <div class="bdelta">+444<br><span>+89.7%</span></div>
+    </div>
+<div class="brow">
+      <div class="bname">九如</div>
+      <div class="btracks">
+        <div class="btrack"><div class="bar b25" style="width:7.1%"></div><span class="bval">253</span></div>
+        <div class="btrack"><div class="bar b26" style="width:12.9%"></div><span class="bval strong">458</span></div>
+      </div>
+      <div class="bdelta">+205<br><span>+81.0%</span></div>
+    </div>
+
+</section>
+
+<section>
+  <h2>各院好友與綁定對照表</h2>
+  <p class="sec-sub">好友：2025 年末有效好友 vs 2026 年末好友；綁定：兩年皆為年末累計綁定數。</p>
+  <table>
+    <thead><tr><th>帳號</th><th>目前方案</th><th>好友 2025</th><th>好友 2026</th><th>增減</th><th>增減率</th><th>綁定 2025</th><th>綁定 2026</th><th>備註</th></tr></thead>
+    <tbody><tr class="ghead"><td colspan="9">官方帳號</td></tr><tr><td>慈愛官方</td><td><span class="plan-badge plan-h">高用量</span></td><td>2,917</td><td class="strong">3,545</td><td class="up">+628</td><td class="up"><span class="pill">+21.5%</span></td><td>613</td><td class="strong">806</td><td></td></tr><tr class="subtotal"><td>小計（官方帳號）</td><td>—</td><td>2,917</td><td>3,545</td><td class="up">+628</td><td>—</td><td>613</td><td>806</td><td></td></tr><tr class="ghead"><td colspan="9">總院</td></tr><tr><td>台北總院</td><td><span class="plan-badge plan-h">高用量</span></td><td>28</td><td class="strong">1,415</td><td class="up">+1,387</td><td class="up"><span class="pill">+4953.6%</span></td><td>18</td><td class="strong">1,328</td><td></td></tr><tr><td>台中總院</td><td><span class="plan-badge plan-h">高用量</span></td><td>370</td><td class="strong">1,383</td><td class="up">+1,013</td><td class="up"><span class="pill">+273.8%</span></td><td>295</td><td class="strong">1,137</td><td></td></tr><tr><td>台南總院</td><td><span class="plan-badge plan-h">高用量</span></td><td>551</td><td class="strong">1,170</td><td class="up">+619</td><td class="up"><span class="pill">+112.3%</span></td><td>516</td><td class="strong">1,182</td><td></td></tr><tr class="subtotal"><td>小計（總院）</td><td>—</td><td>949</td><td>3,968</td><td class="up">+3,019</td><td>—</td><td>829</td><td>3,647</td><td></td></tr><tr class="ghead"><td colspan="9">各院</td></tr><tr><td>曼哈頓</td><td><span class="plan-badge plan-m">中用量</span></td><td>529</td><td class="strong">763</td><td class="up">+234</td><td class="up"><span class="pill">+44.2%</span></td><td>450</td><td class="strong">679</td><td></td></tr><tr><td>北屯</td><td><span class="plan-badge plan-m">中用量</span></td><td>424</td><td class="strong">693</td><td class="up">+269</td><td class="up"><span class="pill">+63.4%</span></td><td>339</td><td class="strong">666</td><td></td></tr><tr><td>縣府</td><td><span class="plan-badge plan-m">中用量</span></td><td>275</td><td class="strong">648</td><td class="up">+373</td><td class="up"><span class="pill">+135.6%</span></td><td>242</td><td class="strong">590</td><td></td></tr><tr><td>彰化中山</td><td><span class="plan-badge plan-m">中用量</span></td><td>134</td><td class="strong">336</td><td class="up">+202</td><td class="up"><span class="pill">+150.7%</span></td><td>83</td><td class="strong">278</td><td></td></tr><tr><td>中華</td><td><span class="plan-badge plan-m">中用量</span></td><td>115</td><td class="strong">426</td><td class="up">+311</td><td class="up"><span class="pill">+270.4%</span></td><td>99</td><td class="strong">407</td><td></td></tr><tr><td>西門（2025 為金華分院）</td><td><span class="plan-badge plan-m">中用量</span></td><td>152</td><td class="strong">501</td><td class="up">+349</td><td class="up"><span class="pill">+229.6%</span></td><td>105</td><td class="strong">350</td><td></td></tr><tr><td>大灣</td><td><span class="plan-badge plan-m">中用量</span></td><td>166</td><td class="strong">368</td><td class="up">+202</td><td class="up"><span class="pill">+121.7%</span></td><td>131</td><td class="strong">275</td><td></td></tr><tr><td>仁德</td><td><span class="plan-badge plan-m">中用量</span></td><td>91</td><td class="strong">597</td><td class="up">+506</td><td class="up"><span class="pill">+556.0%</span></td><td>72</td><td class="strong">471</td><td></td></tr><tr><td>高雄</td><td><span class="plan-badge plan-m">中用量</span></td><td>495</td><td class="strong">939</td><td class="up">+444</td><td class="up"><span class="pill">+89.7%</span></td><td>310</td><td class="strong">716</td><td></td></tr><tr><td>九如</td><td><span class="plan-badge plan-m">中用量</span></td><td>253</td><td class="strong">458</td><td class="up">+205</td><td class="up"><span class="pill">+81.0%</span></td><td>232</td><td class="strong">449</td><td></td></tr><tr class="na"><td>小北</td><td>—</td><td>12</td><td>—</td><td>—</td><td>—</td><td>11</td><td>—</td><td class="note-cell">2026 年無此帳號</td></tr><tr class="subtotal"><td>小計（各院）</td><td>—</td><td>2,646</td><td>5,729</td><td class="up">+3,083</td><td>—</td><td>2,074</td><td>4,881</td><td></td></tr><tr class="total"><td>總計</td><td>—</td><td>6,512</td><td>13,242</td><td class="up">+6,730</td><td class="up"><span class="pill">+103.3%</span></td><td>3,516</td><td>9,334</td><td></td></tr></tbody>
+  </table>
+</section>
+
+
+
+<section>
+  <h2>訊息發送比較（官方帳號／總院／各院）</h2>
+  <p class="sec-sub">濃縮版：全院分三組看——官方帳號、總院（台北／台中／台南）、各院（其他 10 間分院）。2025 年為 2026-12-30 自 LINE 後台逐院查核；2026 年為社群流量一覽逐院彙總，統計至 2026/12/29。環圈圖為開封率（淺綠 2025／深綠 2026，弧長即開封率），圈心為開封率、圈下為年份，右欄為 2026 開封率、2025 開封率與增減（個百分點）。逐院明細收在下方摺疊區。</p>
+  <div class="legend"><span><i class="lg25"></i>2025</span><span><i class="lg26"></i>2026（至 12/29）</span></div>
+  <div class="orow">
+      <div class="bname">官方<span class="gsub">慈愛官方・1 個帳號</span></div>
+      <div class="dtracks">
+        <div class="donuts">
+          <div class="donut-wrap"><svg class="donut" viewBox="0 0 84 84" role="img" aria-label="2025 開封率 28.0%"><circle cx="42" cy="42" r="30" class="donut-bg"/><circle cx="42" cy="42" r="30" class="donut-fg" stroke="#7d927f" stroke-dasharray="52.8 188.5" transform="rotate(-90 42 42)"/><text x="42" y="48" class="donut-txt">28.0%</text></svg><div class="donut-lab">2025</div></div>
+          <div class="donut-wrap"><svg class="donut" viewBox="0 0 84 84" role="img" aria-label="2026 開封率 29.8%"><circle cx="42" cy="42" r="30" class="donut-bg"/><circle cx="42" cy="42" r="30" class="donut-fg" stroke="#06C755" stroke-dasharray="56.2 188.5" transform="rotate(-90 42 42)"/><text x="42" y="48" class="donut-txt">29.8%</text></svg><div class="donut-lab">2026</div></div>
+        </div>
+        <div class="dcounts">2025：開封 <b>18,203</b>／傳送 <b>64,947</b>・<b>31 則</b><br>2026：開封 <b>19,296</b>／傳送 <b>64,733</b>・<b>19 次</b></div>
+      </div>
+      <div class="orate"><span class="r">29.8%</span><br><span class="d">2025 28.0%</span><br><span class="gdelta up">▲ +1.8 個百分點</span></div>
+    </div>
+  <div class="orow">
+      <div class="bname">總院<span class="gsub">台北・台中・台南總院</span></div>
+      <div class="dtracks">
+        <div class="donuts">
+          <div class="donut-wrap"><svg class="donut" viewBox="0 0 84 84" role="img" aria-label="2025 開封率 61.1%"><circle cx="42" cy="42" r="30" class="donut-bg"/><circle cx="42" cy="42" r="30" class="donut-fg" stroke="#7d927f" stroke-dasharray="115.2 188.5" transform="rotate(-90 42 42)"/><text x="42" y="48" class="donut-txt">61.1%</text></svg><div class="donut-lab">2025</div></div>
+          <div class="donut-wrap"><svg class="donut" viewBox="0 0 84 84" role="img" aria-label="2026 開封率 50.4%"><circle cx="42" cy="42" r="30" class="donut-bg"/><circle cx="42" cy="42" r="30" class="donut-fg" stroke="#06C755" stroke-dasharray="95.0 188.5" transform="rotate(-90 42 42)"/><text x="42" y="48" class="donut-txt">50.4%</text></svg><div class="donut-lab">2026</div></div>
+        </div>
+        <div class="dcounts">2025：開封 <b>1,561</b>／傳送 <b>2,577</b>・<b>10 則</b><br>2026：開封 <b>19,713</b>／傳送 <b>39,146</b>・<b>41 次</b></div>
+      </div>
+      <div class="orate"><span class="r">50.4%</span><br><span class="d">2025 61.1%</span><br><span class="gdelta dn">▼ −10.7 個百分點</span></div>
+    </div>
+  <div class="orow">
+      <div class="bname">各院<span class="gsub">（10 間分院）曼哈頓・北屯・縣府・彰化中山・中華・西門・大灣・仁德・高雄・九如</span></div>
+      <div class="dtracks">
+        <div class="donuts">
+          <div class="donut-wrap"><svg class="donut" viewBox="0 0 84 84" role="img" aria-label="2025 開封率 60.2%"><circle cx="42" cy="42" r="30" class="donut-bg"/><circle cx="42" cy="42" r="30" class="donut-fg" stroke="#7d927f" stroke-dasharray="113.5 188.5" transform="rotate(-90 42 42)"/><text x="42" y="48" class="donut-txt">60.2%</text></svg><div class="donut-lab">2025</div></div>
+          <div class="donut-wrap"><svg class="donut" viewBox="0 0 84 84" role="img" aria-label="2026 開封率 49.1%"><circle cx="42" cy="42" r="30" class="donut-bg"/><circle cx="42" cy="42" r="30" class="donut-fg" stroke="#06C755" stroke-dasharray="92.6 188.5" transform="rotate(-90 42 42)"/><text x="42" y="48" class="donut-txt">49.1%</text></svg><div class="donut-lab">2026</div></div>
+        </div>
+        <div class="dcounts">2025：開封 <b>3,011</b>／傳送 <b>5,044</b>・<b>27 則</b><br>2026：開封 <b>35,082</b>／傳送 <b>71,443</b>・<b>175 次</b></div>
+      </div>
+      <div class="orate"><span class="r">49.1%</span><br><span class="d">2025 60.2%</span><br><span class="gdelta dn">▼ −11.1 個百分點</span></div>
+    </div>
+  <p class="sec-note">※ 總院 2025 年開封率以有開封數者計算：台北總院 1 則（傳送 22 人）後台無開封數，分母不含該 22 人（分母 2,555 人），故為 61.1%。</p>
+  <p class="sec-note">※ 各院 2025 年開封率以有開封數者計算：彰化中山 7 則中 1 則後台無開封數，該院分母以其餘 6 則（傳送 415 人）計，各院分母合計 5,003 人，故為 60.2%。</p>
+  <p class="sec-note">※ 2026 年驗算：逐院數據取自社群流量一覽逐院表，三總院各補入 12/29 歲末推播 1 次（合計傳送 3,979／開封 1,455）後，全年合計 235 次、傳送 175,322，與全帳號彙總一致；開封逐院加總 74,091 與彙總 74,088 差 3 人（來源逐院表與分組彙總讀取時點差異），各院開封率以各院自身數字計算。</p>
+  <p class="sec-note">合計參考：2025 年各院共 <b>68 則</b>、傳送 <b>72,568</b>，有開封數據者開封率約 <b>31.4%</b>（受官方大量發送拉低）；2026 年共 <b>235 次</b>、傳送 <b>175,322</b>、開封 <b>74,088</b>、開封率 <b>42.3%</b>，其中院所（不含官方）216 次、開封率 49.5%。</p>
+  <p class="sec-note">官方帳號年度彙總（彙整檔口徑）：2025 年 31 則、傳送 64,910、開封 18,099、開封率 27.9%；2026 年（至 12/29）19 次、傳送 64,733、開封 19,296、開封率 29.8%。</p>
+  <details>
+    <summary>各院明細（點開看）</summary>
+    <div class="fold-body">
+<div class="legend"><span><i class="lg25"></i>2025</span><span><i class="lg26"></i>2026（至 12/29）</span></div>
+  <div class="orow">
+      <div class="bname">慈愛官方</div>
+      <div class="btracks">
+        <div class="btrack"><div class="bar b25" style="width:36.1%"></div><span class="bval">2025：開封 18,203／傳送 64,947・31 則</span></div>
+        <div class="btrack"><div class="bar b26" style="width:38.5%"></div><span class="bval">2026：開封 19,296／傳送 64,733・19 次</span></div>
+      </div>
+      <div class="orate"><span class="r">29.8%</span><br><span class="d">2025 28.0%</span></div>
+    </div>
+  <div class="orow">
+      <div class="bname">台北總院</div>
+      <div class="btracks">
+        <div class="btrack"><span class="bval">2025：開封數後台未提供（1 則・傳送 22）</span></div>
+        <div class="btrack"><div class="bar b26" style="width:62.5%"></div><span class="bval">2026：開封 6,763／傳送 13,974・14 次</span></div>
+      </div>
+      <div class="orate"><span class="r">48.4%</span><br><span class="d">2025 無開封數</span></div>
+    </div>
+  <div class="orow">
+      <div class="bname">台中總院</div>
+      <div class="btracks">
+        <div class="btrack"><div class="bar b25" style="width:79.1%"></div><span class="bval">2025：開封 446／傳送 728・3 則</span></div>
+        <div class="btrack"><div class="bar b26" style="width:68.9%"></div><span class="bval">2026：開封 6,685／傳送 12,518・13 次</span></div>
+      </div>
+      <div class="orate"><span class="r">53.4%</span><br><span class="d">2025 61.3%</span></div>
+    </div>
+  <div class="orow">
+      <div class="bname">台南總院</div>
+      <div class="btracks">
+        <div class="btrack"><div class="bar b25" style="width:78.7%"></div><span class="bval">2025：開封 1,115／傳送 1,827・6 則</span></div>
+        <div class="btrack"><div class="bar b26" style="width:63.9%"></div><span class="bval">2026：開封 6,265／傳送 12,654・14 次</span></div>
+      </div>
+      <div class="orate"><span class="r">49.5%</span><br><span class="d">2025 61.0%</span></div>
+    </div>
+  <div class="orow">
+      <div class="bname">曼哈頓</div>
+      <div class="btracks">
+        <div class="btrack"><div class="bar b25" style="width:100.0%"></div><span class="bval">2025：開封 839／傳送 1,082・3 則</span></div>
+        <div class="btrack"><div class="bar b26" style="width:73.8%"></div><span class="bval">2026：開封 2,771／傳送 4,848・7 次</span></div>
+      </div>
+      <div class="orate"><span class="r">57.2%</span><br><span class="d">2025 77.5%</span></div>
+    </div>
+  <div class="orow">
+      <div class="bname">北屯</div>
+      <div class="btracks">
+        <div class="btrack"><div class="bar b25" style="width:53.3%"></div><span class="bval">2025：開封 174／傳送 421・1 則</span></div>
+        <div class="btrack"><div class="bar b26" style="width:58.8%"></div><span class="bval">2026：開封 3,128／傳送 6,859・11 次</span></div>
+      </div>
+      <div class="orate"><span class="r">45.6%</span><br><span class="d">2025 41.3%</span></div>
+    </div>
+  <div class="orow">
+      <div class="bname">縣府</div>
+      <div class="btracks">
+        <div class="btrack"><div class="bar b25" style="width:60.0%"></div><span class="bval">2025：開封 126／傳送 271・1 則</span></div>
+        <div class="btrack"><div class="bar b26" style="width:73.2%"></div><span class="bval">2026：開封 2,831／傳送 4,988・11 次</span></div>
+      </div>
+      <div class="orate"><span class="r">56.8%</span><br><span class="d">2025 46.5%</span></div>
+    </div>
+  <div class="orow">
+      <div class="bname">彰化中山</div>
+      <div class="btracks">
+        <div class="btrack"><div class="bar b25" style="width:78.1%"></div><span class="bval">2025：開封 251／傳送 456・7 則</span></div>
+        <div class="btrack"><div class="bar b26" style="width:62.3%"></div><span class="bval">2026：開封 2,096／傳送 4,342・16 次</span></div>
+      </div>
+      <div class="orate"><span class="r">48.3%</span><br><span class="d">2025 60.5%</span></div>
+    </div>
+  <div class="orow">
+      <div class="bname">中華</div>
+      <div class="btracks">
+        <div class="btrack"><div class="bar b25" style="width:94.2%"></div><span class="bval">2025：開封 73／傳送 100・2 則</span></div>
+        <div class="btrack"><div class="bar b26" style="width:63.5%"></div><span class="bval">2026：開封 4,415／傳送 8,975・27 次</span></div>
+      </div>
+      <div class="orate"><span class="r">49.2%</span><br><span class="d">2025 73.0%</span></div>
+    </div>
+  <div class="orow">
+      <div class="bname">西門</div>
+      <div class="btracks">
+        <div class="btrack"><div class="bar b25" style="width:74.7%"></div><span class="bval">2025：開封 110／傳送 190・2 則</span></div>
+        <div class="btrack"><div class="bar b26" style="width:65.6%"></div><span class="bval">2026：開封 4,029／傳送 7,927・24 次</span></div>
+      </div>
+      <div class="orate"><span class="r">50.8%</span><br><span class="d">2025 57.9%</span></div>
+    </div>
+  <div class="orow">
+      <div class="bname">大灣</div>
+      <div class="btracks">
+        <div class="btrack"><div class="bar b25" style="width:71.6%"></div><span class="bval">2025：開封 226／傳送 407・4 則</span></div>
+        <div class="btrack"><div class="bar b26" style="width:55.2%"></div><span class="bval">2026：開封 3,981／傳送 9,300・32 次</span></div>
+      </div>
+      <div class="orate"><span class="r">42.8%</span><br><span class="d">2025 55.5%</span></div>
+    </div>
+  <div class="orow">
+      <div class="bname">仁德</div>
+      <div class="btracks">
+        <div class="btrack"><span class="bval">2025：無群發紀錄（0 則）</span></div>
+        <div class="btrack"><div class="bar b26" style="width:66.4%"></div><span class="bval">2026：開封 3,753／傳送 7,297・19 次</span></div>
+      </div>
+      <div class="orate"><span class="r">51.4%</span><br><span class="d">2025 0 則</span></div>
+    </div>
+  <div class="orow">
+      <div class="bname">高雄</div>
+      <div class="btracks">
+        <div class="btrack"><div class="bar b25" style="width:72.4%"></div><span class="bval">2025：開封 749／傳送 1,336・3 則</span></div>
+        <div class="btrack"><div class="bar b26" style="width:62.3%"></div><span class="bval">2026：開封 5,778／傳送 11,968・15 次</span></div>
+      </div>
+      <div class="orate"><span class="r">48.3%</span><br><span class="d">2025 56.1%</span></div>
+    </div>
+  <div class="orow">
+      <div class="bname">九如</div>
+      <div class="btracks">
+        <div class="btrack"><div class="bar b25" style="width:76.5%"></div><span class="bval">2025：開封 463／傳送 781・4 則</span></div>
+        <div class="btrack"><div class="bar b26" style="width:60.1%"></div><span class="bval">2026：開封 2,300／傳送 4,939・13 次</span></div>
+      </div>
+      <div class="orate"><span class="r">46.6%</span><br><span class="d">2025 59.3%</span></div>
+    </div>
+  <div style="overflow-x:auto">
+  <table style="margin-top:16px">
+    <thead><tr><th rowspan="2">院別</th><th rowspan="2">目前方案</th><th colspan="4">2025</th><th colspan="4">2026（至 12/29）</th></tr>
+    <tr><th>則數</th><th>傳送</th><th>開封</th><th>開封率</th><th>次數</th><th>傳送</th><th>開封</th><th>開封率</th></tr></thead>
+    <tbody>
+      <tr><td>慈愛官方</td><td><span class="plan-badge plan-h">高用量</span></td><td>31</td><td>64,947</td><td>18,203</td><td class="strong">28.0%</td><td>19</td><td>64,733</td><td>19,296</td><td class="strong">29.8%</td></tr>
+      <tr><td>台北總院</td><td><span class="plan-badge plan-h">高用量</span></td><td>1</td><td>22</td><td>—</td><td>無法計算</td><td>14</td><td>13,974</td><td>6,763</td><td class="strong">48.4%</td></tr>
+      <tr><td>台中總院</td><td><span class="plan-badge plan-h">高用量</span></td><td>3</td><td>728</td><td>446</td><td class="strong">61.3%</td><td>13</td><td>12,518</td><td>6,685</td><td class="strong">53.4%</td></tr>
+      <tr><td>台南總院</td><td><span class="plan-badge plan-h">高用量</span></td><td>6</td><td>1,827</td><td>1,115</td><td class="strong">61.0%</td><td>14</td><td>12,654</td><td>6,265</td><td class="strong">49.5%</td></tr>
+      <tr><td>曼哈頓</td><td><span class="plan-badge plan-m">中用量</span></td><td>3</td><td>1,082</td><td>839</td><td class="strong">77.5%</td><td>7</td><td>4,848</td><td>2,771</td><td class="strong">57.2%</td></tr>
+      <tr><td>北屯</td><td><span class="plan-badge plan-m">中用量</span></td><td>1</td><td>421</td><td>174</td><td class="strong">41.3%</td><td>11</td><td>6,859</td><td>3,128</td><td class="strong">45.6%</td></tr>
+      <tr><td>縣府</td><td><span class="plan-badge plan-m">中用量</span></td><td>1</td><td>271</td><td>126</td><td class="strong">46.5%</td><td>11</td><td>4,988</td><td>2,831</td><td class="strong">56.8%</td></tr>
+      <tr><td>彰化中山</td><td><span class="plan-badge plan-m">中用量</span></td><td>7</td><td>456</td><td>251</td><td class="strong">60.5%</td><td>16</td><td>4,342</td><td>2,096</td><td class="strong">48.3%</td></tr>
+      <tr><td>中華</td><td><span class="plan-badge plan-m">中用量</span></td><td>2</td><td>100</td><td>73</td><td class="strong">73.0%</td><td>27</td><td>8,975</td><td>4,415</td><td class="strong">49.2%</td></tr>
+      <tr><td>西門</td><td><span class="plan-badge plan-m">中用量</span></td><td>2</td><td>190</td><td>110</td><td class="strong">57.9%</td><td>24</td><td>7,927</td><td>4,029</td><td class="strong">50.8%</td></tr>
+      <tr><td>大灣</td><td><span class="plan-badge plan-m">中用量</span></td><td>4</td><td>407</td><td>226</td><td class="strong">55.5%</td><td>32</td><td>9,300</td><td>3,981</td><td class="strong">42.8%</td></tr>
+      <tr><td>仁德</td><td><span class="plan-badge plan-m">中用量</span></td><td>0</td><td>0</td><td>0</td><td>—</td><td>19</td><td>7,297</td><td>3,753</td><td class="strong">51.4%</td></tr>
+      <tr><td>高雄</td><td><span class="plan-badge plan-m">中用量</span></td><td>3</td><td>1,336</td><td>749</td><td class="strong">56.1%</td><td>15</td><td>11,968</td><td>5,778</td><td class="strong">48.3%</td></tr>
+      <tr><td>九如</td><td><span class="plan-badge plan-m">中用量</span></td><td>4</td><td>781</td><td>463</td><td class="strong">59.3%</td><td>13</td><td>4,939</td><td>2,300</td><td class="strong">46.6%</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="sec-note">※ 彰化中山 2025 年 7 則中 1 則後台無開封數，開封率以其餘 6 則（傳送 415 人）計算。慈愛官方 2025 此區為 LINE 後台查核值；使用者 2025 彙整檔為傳送 64,910／開封 18,099／27.9%，兩來源略有差異，本頁 KPI 區與本區官方年度彙總列維持彙整檔值。</p>
+  <p class="sec-note">※ 2026 年涵蓋範圍為 2026/1/1–12/29；12/30 六院心絲蟲推播與 12/31 官方新年推播為已預約、尚未發送，不計入。</p>
+    </div>
+  </details>
+</section>
+
+<section class="foldsec">
+  <details>
+    <summary>官方逐月明細（點開看）</summary>
+    <div class="fold-body">
+      <h3 class="fold-h">官方好友逐月成長（2025）</h3>
+      <p class="sec-sub">官方帳號有效好友逐月存量。2026 年目前只有年末值 3,545（圖中綠點），逐月數字待補，補齊後再疊上 2026 曲線。</p>
+      <svg viewBox="0 0 860 300" class="chart" role="img" aria-label="官方好友逐月成長">
+<line x1="52" y1="270.0" x2="844" y2="270.0" class="grid"/><text x="46" y="274.0" class="axis" text-anchor="end">1,500</text><line x1="52" y1="212.7" x2="844" y2="212.7" class="grid"/><text x="46" y="216.7" class="axis" text-anchor="end">2,000</text><line x1="52" y1="155.5" x2="844" y2="155.5" class="grid"/><text x="46" y="159.5" class="axis" text-anchor="end">2,500</text><line x1="52" y1="98.2" x2="844" y2="98.2" class="grid"/><text x="46" y="102.2" class="axis" text-anchor="end">3,000</text><line x1="52" y1="40.9" x2="844" y2="40.9" class="grid"/><text x="46" y="44.9" class="axis" text-anchor="end">3,500</text><text x="52.0" y="292" class="axis" text-anchor="middle">1月</text><text x="124.0" y="292" class="axis" text-anchor="middle">2月</text><text x="196.0" y="292" class="axis" text-anchor="middle">3月</text><text x="268.0" y="292" class="axis" text-anchor="middle">4月</text><text x="340.0" y="292" class="axis" text-anchor="middle">5月</text><text x="412.0" y="292" class="axis" text-anchor="middle">6月</text><text x="484.0" y="292" class="axis" text-anchor="middle">7月</text><text x="556.0" y="292" class="axis" text-anchor="middle">8月</text><text x="628.0" y="292" class="axis" text-anchor="middle">9月</text><text x="700.0" y="292" class="axis" text-anchor="middle">10月</text><text x="772.0" y="292" class="axis" text-anchor="middle">11月</text><text x="844.0" y="292" class="axis" text-anchor="middle">12月</text>
+<polyline points="52.0,242.3 124.0,232.4 196.0,221.4 268.0,208.7 340.0,201.0 412.0,191.1 484.0,178.4 556.0,168.5 628.0,157.5 700.0,147.7 772.0,134.3 844.0,107.7" class="line25"/><circle cx="52.0" cy="242.3" r="3.5"/><text x="52.0" y="233.3" class="svglab">1,742</text><circle cx="124.0" cy="232.4" r="3.5"/><text x="124.0" y="223.4" class="svglab">1,828</text><circle cx="196.0" cy="221.4" r="3.5"/><text x="196.0" y="212.4" class="svglab">1,924</text><circle cx="268.0" cy="208.7" r="3.5"/><text x="268.0" y="199.7" class="svglab">2,035</text><circle cx="340.0" cy="201.0" r="3.5"/><text x="340.0" y="192.0" class="svglab">2,102</text><circle cx="412.0" cy="191.1" r="3.5"/><text x="412.0" y="182.1" class="svglab">2,189</text><circle cx="484.0" cy="178.4" r="3.5"/><text x="484.0" y="169.4" class="svglab">2,300</text><circle cx="556.0" cy="168.5" r="3.5"/><text x="556.0" y="159.5" class="svglab">2,386</text><circle cx="628.0" cy="157.5" r="3.5"/><text x="628.0" y="148.5" class="svglab">2,482</text><circle cx="700.0" cy="147.7" r="3.5"/><text x="700.0" y="138.7" class="svglab">2,568</text><circle cx="772.0" cy="134.3" r="3.5"/><text x="772.0" y="125.3" class="svglab">2,685</text><circle cx="844.0" cy="107.7" r="3.5"/><text x="844.0" y="98.7" class="svglab">2,917</text><circle cx="844.0" cy="35.8" r="5" class="pt26"/><text x="838.0" y="23.8" class="svglab26" text-anchor="end">2026 年末 3,545</text>
+</svg>
+      <h3 class="fold-h">官方訊息逐月發送（2025 vs 2026）</h3>
+      <p class="sec-sub">長條為每月發送數，括號內為開封數與開封率。</p>
+  <div class="legend"><span><i class="lg25"></i>2025 官方</span><span><i class="lg26"></i>2026 官方</span></div>
+  <div class="mrow">
+      <div class="mname">1月</div>
+      <div class="mtracks">
+        <div class="btrack"><div class="bar b25" style="width:70.5%"></div><span class="bval">發送 5,993・開封 1,749（29.2%）</span></div>
+        <div class="btrack"><div class="bar b26" style="width:74.1%"></div><span class="bval strong">發送 6,295・開封 1,641（26.1%）</span></div>
+      </div>
+    </div>
+<div class="mrow">
+      <div class="mname">2月</div>
+      <div class="mtracks">
+        <div class="btrack"><div class="bar b25" style="width:63.8%"></div><span class="bval">發送 5,422・開封 963（17.8%）</span></div>
+        <div class="btrack"><div class="bar b26" style="width:38.3%"></div><span class="bval strong">發送 3,253・開封 1,131（34.8%）</span></div>
+      </div>
+    </div>
+<div class="mrow">
+      <div class="mname">3月</div>
+      <div class="mtracks">
+        <div class="btrack"><div class="bar b25" style="width:44.7%"></div><span class="bval">發送 3,799・開封 1,321（34.8%）</span></div>
+        <div class="btrack"><div class="bar b26" style="width:77.6%"></div><span class="bval strong">發送 6,598・開封 1,505（22.8%）</span></div>
+      </div>
+    </div>
+<div class="mrow">
+      <div class="mname">4月</div>
+      <div class="mtracks">
+        <div class="btrack"><div class="bar b25" style="width:47.4%"></div><span class="bval">發送 4,031・開封 1,562（38.7%）</span></div>
+        <div class="btrack"><div class="bar b26" style="width:0.0%"></div><span class="bval strong">發送 0・開封 0（—（當月無官方群發紀錄））</span></div>
+      </div>
+    </div>
+<div class="mrow">
+      <div class="mname">5月</div>
+      <div class="mtracks">
+        <div class="btrack"><div class="bar b25" style="width:66.1%"></div><span class="bval">發送 5,615・開封 1,888（33.6%）</span></div>
+        <div class="btrack"><div class="bar b26" style="width:69.2%"></div><span class="bval strong">發送 5,882・開封 2,069（35.2%）</span></div>
+      </div>
+    </div>
+<div class="mrow">
+      <div class="mname">6月</div>
+      <div class="mtracks">
+        <div class="btrack"><div class="bar b25" style="width:67.5%"></div><span class="bval">發送 5,735・開封 1,313（22.9%）</span></div>
+        <div class="btrack"><div class="bar b26" style="width:41.5%"></div><span class="bval strong">發送 3,525・開封 979（27.8%）</span></div>
+      </div>
+    </div>
+<div class="mrow">
+      <div class="mname">7月</div>
+      <div class="mtracks">
+        <div class="btrack"><div class="bar b25" style="width:70.6%"></div><span class="bval">發送 6,000・開封 1,509（25.1%）</span></div>
+        <div class="btrack"><div class="bar b26" style="width:83.3%"></div><span class="bval strong">發送 7,083・開封 2,290（32.3%）</span></div>
+      </div>
+    </div>
+<div class="mrow">
+      <div class="mname">8月</div>
+      <div class="mtracks">
+        <div class="btrack"><div class="bar b25" style="width:54.9%"></div><span class="bval">發送 4,670・開封 1,216（26.0%）</span></div>
+        <div class="btrack"><div class="bar b26" style="width:41.8%"></div><span class="bval strong">發送 3,554・開封 1,192（33.5%）</span></div>
+      </div>
+    </div>
+<div class="mrow">
+      <div class="mname">9月</div>
+      <div class="mtracks">
+        <div class="btrack"><div class="bar b25" style="width:57.1%"></div><span class="bval">發送 4,851・開封 1,531（31.6%）</span></div>
+        <div class="btrack"><div class="bar b26" style="width:84.4%"></div><span class="bval strong">發送 7,178・開封 2,264（31.5%）</span></div>
+      </div>
+    </div>
+<div class="mrow">
+      <div class="mname">10月</div>
+      <div class="mtracks">
+        <div class="btrack"><div class="bar b25" style="width:59.6%"></div><span class="bval">發送 5,065・開封 1,797（35.5%）</span></div>
+        <div class="btrack"><div class="bar b26" style="width:84.0%"></div><span class="bval strong">發送 7,143・開封 1,962（27.5%）</span></div>
+      </div>
+    </div>
+<div class="mrow">
+      <div class="mname">11月</div>
+      <div class="mtracks">
+        <div class="btrack"><div class="bar b25" style="width:62.4%"></div><span class="bval">發送 5,308・開封 1,909（36.0%）</span></div>
+        <div class="btrack"><div class="bar b26" style="width:83.8%"></div><span class="bval strong">發送 7,123・開封 2,069（29.0%）</span></div>
+      </div>
+    </div>
+<div class="mrow">
+      <div class="mname">12月</div>
+      <div class="mtracks">
+        <div class="btrack"><div class="bar b25" style="width:99.1%"></div><span class="bval">發送 8,421・開封 1,341（15.9%）</span></div>
+        <div class="btrack"><div class="bar b26" style="width:83.5%"></div><span class="bval strong">發送 7,099・開封 2,194（30.9%）</span></div>
+      </div>
+    </div>
+    </div>
+  </details>
+</section>
+
+<section>
+  <h2>各院目前方案</h2>
+  <p class="sec-sub">各院 LINE 帳號目前方案（2026-12-30 自 LINE 後台逐院查核）。</p>
+  <p class="sec-note">※ 方案為目前（2026-12-30 查核）現況清單，非年度比較數據；2025 年當時方案無紀錄可查。</p>
+  <div class="plan-cards">
+    <div class="plan-card h"><div class="pc-t">高用量方案</div><div class="pc-n">4 <span>院</span></div><div class="pc-d">免費額度 6,000 則／月：慈愛官方、台北總院、台中總院、台南總院</div></div>
+    <div class="plan-card m"><div class="pc-t">中用量方案</div><div class="pc-n">10 <span>院</span></div><div class="pc-d">免費額度 3,000 則／月：曼哈頓、北屯、縣府、彰化中山、中華、西門、大灣、仁德、高雄、九如</div></div>
+    <div class="plan-card l"><div class="pc-t">輕用量方案</div><div class="pc-n">0 <span>院</span></div><div class="pc-d">目前沒有帳號使用輕用量方案</div></div>
+  </div>
+</section>
+
+
+
+<section>
+  <h2>結論</h2>
+  <ul class="concl">
+    <li><span class="n">1</span><b>好友翻倍、主力在各院</b>：總好友 <b>6,512 → 13,242（+103%）</b>；官方 <b>2,917 → 3,545（+21.5%）</b>仍是最大帳號，占比從 44.8% 降到 26.8%——2025 年台北總院年末僅 28 人，2026 年各院站上百人、總院破千人，流量分散到各院在地帳號。</li>
+    <li><span class="n">2</span><b>綁定長得比好友更快</b>：綁定 <b>3,516 → 9,334（+165%）</b>、綁定率 <b>54.0% → 70.5%</b>，新好友更高比例完成綁定，分眾推播可觸及名單大很多。</li>
+    <li><span class="n">3</span><b>院所推播更會被打開</b>：官方開封率 27.9% → 29.8%；2026 年院所 <b>49.5%</b>、全帳號 42.3% 明顯更高。待補：2026 官方逐月好友，補齊後可完成兩年逐月曲線對照。</li>
+  </ul>
+</section>
+
+<footer>
+  <p><b>資料來源</b>：2025 年—使用者提供《2025-LINE.xlsx》（頁簽「每月-各院好友數與綁定率」12 月欄、「2025 訊息發送統計」年度彙總表）；2026 年—慈愛社群流量一覽正式站 LINE 區塊（好友至 2026/12/30、群發至 12/29）。</p>
+  <p><b>口徑附註</b>：① 2025 好友為「有效好友（排除封鎖）」，2026 好友為後台好友數，口徑略不同，增減率供趨勢判讀。② 2026 綁定數沿用前次統計（至 2026/12/22；官方 806 為 EPC 口徑、各院合計 8,528），好友為目前存量，因此台南總院出現綁定數略高於好友數，屬兩種統計時點不同造成。③ 2025 年「金華分院」即現在的西門院，兩年以同一帳號對照；小北分院 2026 年無帳號，未列入 2026 合計。④ 2025 原始檔部分月份欄位有錯置與「異常」標記，本頁一律以 12 月欄與年度彙總列為準。⑤ 2025 年各院訊息數據（則數、傳送、開封、開封率）為 2026-12-30 自 LINE 後台逐院查核彙總；其中慈愛官方後台查核值（31 則、傳送 64,947、開封 18,203、28.0%）與使用者彙整檔（傳送 64,910、開封 18,099、27.9%）略有差異，本頁 KPI 區維持彙整檔值，「訊息發送比較（官方帳號／總院／各院）」區的官方年度彙總列用彙整檔值、三組圖卡與逐院明細用後台查核值。⑥ 各院目前方案為 2026-12-30 自 LINE 後台逐院查核。⑦ 2026 年各院訊息數據取自社群流量一覽逐院彙總（統計至 2026/12/29），三總院各補入 12/29 歲末推播 1 次後，與全帳號彙總（235 次、傳送 175,322、開封 74,088）驗算一致；開封逐院加總與彙總差 3 人，詳見該區註記。⑧ 本頁數據統計至 2026/12/29（好友與綁定為年末存量）。⑨ 嘉義西區不列入本頁統計。</p>
+</footer>
+</div>
+</body>
+</html>
